@@ -1,0 +1,90 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "TODO: Subject name",
+    "section": "",
+    "text": "TODO: Subject name\nThis is a digital textbook in TODO: subject. It has theory, worked examples and exercises where you can check your answer right away, runnable Python in the browser, and a problem booklet for each chapter that you can print and work on without a computer. If you get stuck on an exercise, the Feedback button gives you a message you can paste into an AI chat.",
+    "crumbs": [
+      "Introduction",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#how-the-book-is-organised",
+    "href": "index.html#how-the-book-is-organised",
+    "title": "TODO: Subject name",
+    "section": "How the book is organised",
+    "text": "How the book is organised\nPart I: TODO\n\nPercentages (example chapter)",
+    "crumbs": [
+      "Introduction",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "materials/1-percentages.html",
+    "href": "materials/1-percentages.html",
+    "title": "1  Percentages",
+    "section": "",
+    "text": "Learning goals\nPercentages are everywhere: discounts in shops, interest in the bank, support in opinion polls and concentrations in the lab. This chapter is a short review of percentages with growth factors, which you will need later in the book.\nDownload the problem booklet for chapter 1 (PDF): formula sheet, worked examples and problems with answers, for working without a computer.\nAfter working through this chapter you should be able to",
+    "crumbs": [
+      "Part I: TODO",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Percentages</span>"
+    ]
+  },
+  {
+    "objectID": "materials/1-percentages.html#percentages",
+    "href": "materials/1-percentages.html#percentages",
+    "title": "1  Percentages",
+    "section": "1.1 Percentages",
+    "text": "1.1 Percentages\nThis section has one subsection. We review what a percentage means, and introduce the growth factor, which makes it easy to calculate with several percentage changes in a row.\n\n1.1.1 Percentages and growth factors\n\nA sweater costs \\(400\\) euros. In the sale you first get \\(25\\ \\%\\) off, and at the till you get an extra \\(20\\ \\%\\) off. Is that the same as \\(45\\ \\%\\) off?\nThe first discount gives \\(400 - 100 = 300\\) euros. The extra discount is \\(20\\ \\%\\) of \\(300\\) euros, which is \\(60\\) euros, so you pay \\(240\\) euros. With \\(45\\ \\%\\) off you would have paid \\(220\\) euros. The second discount is taken from a lower price, so the discounts cannot be added. The growth factor makes calculations like this easy.\n\nLearning goals\nAfter this subsection you should be able to\n\nexplain what a percentage means, and calculate a percentage share,\nfind the growth factor for a percentage increase or decrease,\ncalculate the new value and the original value with a growth factor,\ncalculate with several percentage changes in a row,\nread and change simple Python code that calculates with percentages.\n\n\n\nPercentage as a share\nPer cent means “out of a hundred”. That \\(75\\ \\%\\) of the students have passed means that \\(75\\) out of every \\(100\\) students have passed, a share of \\(\\frac{75}{100} = 0.75\\).\n\n\n\n\n\n\nDefinitionPercentage share\n\n\n\nWhen a part of a whole is written as a percentage,\n\\[\n\\text{percentage share} = \\frac{\\text{part}}{\\text{whole}} \\cdot 100\\ \\%\n\\]\n\n\n\n\n\n\n\n\nExampleShare of a class\n\n\n\n\n\nIn a class of \\(24\\) students, \\(18\\) have handed in the assignment. What percentage has handed it in?\n\n\n\n\n\n\nHintHint\n\n\n\n\n\n\nThe part is those who have handed in. The whole is the entire class.\n\n\n\n\n\n\n\n\n\n\nSolutionSolution\n\n\n\n\n\n\\[\n\\frac{18}{24} \\cdot 100\\ \\% = 0.75 \\cdot 100\\ \\% = 75\\ \\%\n\\]\n\n\n\n\n\n\n\n\nGrowth factor\nIf a price increases by \\(15\\ \\%\\), the new price is the old price plus \\(15\\ \\%\\) of it, which is \\(100\\ \\% + 15\\ \\% = 115\\ \\%\\) of the old price. Taking \\(115\\ \\%\\) of a number is the same as multiplying by \\(1.15\\). In the same way, a decrease of \\(25\\ \\%\\) is the same as taking \\(75\\ \\%\\) of the number, that is, multiplying by \\(0.75\\).\n\n\n\n\n\n\nRuleGrowth factor\n\n\n\nFor an increase of \\(p\\ \\%\\) the growth factor is \\(1 + \\dfrac{p}{100}\\), and for a decrease of \\(p\\ \\%\\) the growth factor is \\(1 - \\dfrac{p}{100}\\). Then\n\\[\n\\text{new value} = \\text{old value} \\cdot \\text{growth factor}\n\\]\nFor several changes in a row, the growth factors are multiplied.\n\n\nDrag the slider and see how the growth factor controls the graph of \\(1000 \\cdot v^x\\). What happens when \\(v\\) is less than \\(1\\), equal to \\(1\\) and greater than \\(1\\)?\n\n\n\n\n\n\n\nExamplePrice increase with a growth factor\n\n\n\n\n\nRenting a bike costs \\(400\\) euros per week. The price increases by \\(15\\ \\%\\). What is the new price?\n\n\n\n\n\n\nHintHint\n\n\n\n\n\n\nFind the growth factor first.\n\n\n\n\n\n\n\n\n\n\nSolutionSolution\n\n\n\n\n\nThe growth factor is \\(1 + 0.15 = 1.15\\), so the new price is\n\\[\n400 \\cdot 1.15 = 460 \\text{ euros}\n\\]\n\n\n\n\n\n\n\n\n\n\n\n\nExampleDiscount on a discount\n\n\n\n\n\nCalculate the price of the sweater from the start of the subsection with growth factors. What is the total discount as a percentage?\n\n\n\n\n\n\nHintHint\n\n\n\n\n\n\nA discount of \\(25\\ \\%\\) gives the growth factor \\(0.75\\). Multiply the growth factors.\n\n\n\n\n\n\n\n\n\n\nSolutionSolution\n\n\n\n\n\n\\[\n400 \\cdot 0.75 \\cdot 0.80 = 400 \\cdot 0.60 = 240 \\text{ euros}\n\\]\nThe total growth factor is \\(0.60\\), so the price is \\(60\\ \\%\\) of the original. The total discount is \\(40\\ \\%\\), not \\(45\\ \\%\\).\n\n\n\n\n\n\n\n\n\n\n\n\nExampleInterest in Python\n\n\n\n\n\nYou put \\(10\\,000\\) euros in the bank at \\(3\\ \\%\\) interest per year. Write a program that calculates how much you have after \\(10\\) years.\n\n\n\n\n\n\nHintHint\n\n\n\n\n\n\nEach year the amount is multiplied by the growth factor \\(1.03\\). Use a for loop.\n\n\n\n\n\n\n\n\n\n\nSolutionSolution\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nAfter \\(10\\) years you have about \\(13\\,439\\) euros. That is the same as \\(10\\,000 \\cdot 1.03^{10}\\).\n\n\n\n\n\n\n\n\nOriginal value\nIf we know the new value and the growth factor, we find the old value by dividing by the growth factor:\n\\[\n\\text{old value} = \\frac{\\text{new value}}{\\text{growth factor}}\n\\]\n\n\n\n\n\n\nExamplePrice before an increase\n\n\n\n\n\nAfter an increase of \\(25\\ \\%\\), a ticket costs \\(500\\) euros. What did it cost before?\n\n\n\n\n\n\nHintHint\n\n\n\n\n\n\nThe new price is the old price multiplied by \\(1.25\\).\n\n\n\n\n\n\n\n\n\n\nSolutionSolution\n\n\n\n\n\n\\[\n\\frac{500}{1.25} = 400 \\text{ euros}\n\\]\nNote that \\(25\\ \\%\\) of \\(500\\) euros is \\(125\\) euros, but \\(500 - 125 = 375\\) euros is the wrong answer: the increase was \\(25\\ \\%\\) of the old price, not of the new one.\n\n\n\n\n\n\n\n\n\n\n\n\nWarningCommon mistakes\n\n\n\n\nPercentage changes in a row cannot be added: \\(25\\ \\%\\) and then \\(20\\ \\%\\) off is \\(40\\ \\%\\), not \\(45\\ \\%\\).\nThe growth factor includes the original: an increase of \\(12\\ \\%\\) gives \\(1.12\\), not \\(0.12\\).\nThe original value is found by dividing by the growth factor, not by subtracting the percentage of the new value.\n\n\n\n\n\nExercises\nStart at level 1. When you can do most of the exercises on a level, move on to the next. The challenges at the end are for you if you want to try something harder.\nWrite your answer in the answer field and press Check. If you get stuck, Feedback gives you a message you can paste into an AI chat.\n\nLevel 1\n\n\n\n\n\n\nExerciseCalculate the percentage share\n\n\n\n\n\n\n\nWhat percentage is\n\na) \\(12\\) out of \\(48\\)?  %\nb) \\(7\\) out of \\(20\\)?  %\nc) \\(45\\) out of \\(60\\)?  %\n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\n\n\\(\\dfrac{12}{48} \\cdot 100\\ \\% = 25\\ \\%\\)\n\\(\\dfrac{7}{20} \\cdot 100\\ \\% = 35\\ \\%\\)\n\\(\\dfrac{45}{60} \\cdot 100\\ \\% = 75\\ \\%\\)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExerciseFind the growth factor\n\n\n\n\n\n\n\nFind the growth factor.\n\na) An increase of \\(12\\ \\%\\): \nb) A decrease of \\(12\\ \\%\\): \nc) An increase of \\(150\\ \\%\\): \nd) A decrease of \\(3\\ \\%\\): \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\n\n\\(1 + 0.12 = 1.12\\)\n\\(1 - 0.12 = 0.88\\)\n\\(1 + 1.50 = 2.50\\)\n\\(1 - 0.03 = 0.97\\)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExerciseInterpret the growth factor\n\n\n\n\n\n\n\nA price is multiplied by the growth factor \\(0.95\\). By what percentage does the price decrease?  %\n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\nThe price decreases by \\(5\\ \\%\\), because \\(0.95 = 1 - 0.05\\). The new price is \\(95\\ \\%\\) of the old one.\n\n\n\n\n\n\n\n\n\n\nLevel 2\n\n\n\n\n\n\nExerciseUp and down\n\n\n\n\n\n\n\nAn item costs \\(800\\) euros. The price first increases by \\(10\\ \\%\\) and then decreases by \\(10\\ \\%\\). What is the final price?  euros\n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\n\\(800 \\cdot 1.10 \\cdot 0.90 = 800 \\cdot 0.99 = 792\\) euros. The decrease is taken from \\(880\\) euros, so it is larger than the increase.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExerciseFind the price before the discount\n\n\n\n\n\n\n\nAfter a \\(20\\ \\%\\) discount, a jacket costs \\(480\\) euros. What did the jacket cost before the discount?  euros\n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\nThe growth factor is \\(0.80\\), so the price before the discount was \\(\\dfrac{480}{0.80} = 600\\) euros.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExerciseFind the mistake\n\n\n\n\n\n\n\nSam writes: \"An item first gets \\(30\\ \\%\\) off and then \\(20\\ \\%\\) off. That is \\(50\\ \\%\\) off in total.\"\nWhat is the actual total discount as a percentage?  %\n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\nThe second discount is taken from a price that has already been reduced, so the discounts cannot be added. The total growth factor is \\(0.70 \\cdot 0.80 = 0.56\\), so the price is \\(56\\ \\%\\) of the original, and the total discount is \\(44\\ \\%\\).\n\n\n\n\n\n\n\n\n\n\nCoding exercises\nSolve the first exercise without a computer. Use the code cell after the exercise to check your answer afterwards.\n\n\n\n\n\n\nExerciseCompound interest in Python\n\n\n\n\n\n\nWhat is the output when the program below is run?\namount = 1000\nfor year in range(1, 4):\n    amount = amount * 1.1\n    print(year, round(amount))\n\nWrite the last number in the output: \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\n1 1100\n2 1210\n3 1331\nThe amount is multiplied by the growth factor \\(1.1\\) each year, so after three years it is \\(1000 \\cdot 1.1^3 = 1331\\).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCodeRun the code in Python\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n\n\n\nExerciseNew price with a growth factor\n\n\n\n\n\n\nComplete the function new_price so that it gives the price after a change of p per cent. A decrease has a negative p. Press Check to test the code.\n\n  \n    Please enable JavaScript to load the interactive exercise.\n  \n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\ndef new_price(price, p):\n    growth_factor = 1 + p / 100\n    return price * growth_factor\n\n\n\n\n\n\n\n\n\n\nChallenges\n\n\n\n\n\n\nExerciseWhen has the amount doubled?\n\n\n\n\n\n\n\nAn amount grows by \\(7\\ \\%\\) per year. After how many whole years has the amount doubled or more?  years\n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nHintHint\n\n\n\n\n\n\nFind the smallest \\(n\\) such that \\(1.07^n \\geq 2\\). Try your way, or change the program in the exercise above.\n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\nWe look for the smallest \\(n\\) with \\(1.07^n \\geq 2\\). Since \\(1.07^{10} \\approx 1.97\\) and \\(1.07^{11} \\approx 2.10\\), the amount has doubled after \\(11\\) years.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nExerciseWhy does it get smaller?\n\n\n\n\n\n\nShow that an increase of \\(p\\ \\%\\) followed by a decrease of \\(p\\ \\%\\) always gives a lower value than the one you started with (when \\(p &gt; 0\\)).\n\nWrite \\(r = \\frac{p}{100}\\). Expand the total growth factor \\((1 + r)(1 - r)\\): \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nHintHint\n\n\n\n\n\n\nUse the difference of two squares, or multiply out the brackets term by term.\n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\nWith \\(r = \\frac{p}{100}\\) the total growth factor is\n\\[\n(1 + r)(1 - r) = 1 - r^2\n\\]\nSince \\(r &gt; 0\\), \\(r^2 &gt; 0\\), so \\(1 - r^2 &lt; 1\\). The new value is therefore always lower than the original.\n\n\n\n\n\n\n\n\n\n\n\nSummary\n\n\nPercentage share\n\\[\n\\frac{\\text{part}}{\\text{whole}} \\cdot 100\\ \\%\n\\]\n\n\nGrowth factor for an increase\n\\[\n1 + \\frac{p}{100}\n\\]\n\n\nGrowth factor for a decrease\n\\[\n1 - \\frac{p}{100}\n\\]\n\n\nNew value\n\\[\n\\text{old} \\cdot \\text{growth factor}\n\\]\n\n\n\n\nSeveral changes in a row: multiply the growth factors. The percentages cannot be added.\nOriginal value: divide the new value by the growth factor.",
+    "crumbs": [
+      "Part I: TODO",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Percentages</span>"
+    ]
+  },
+  {
+    "objectID": "materials/1-percentages.html#exercises-1",
+    "href": "materials/1-percentages.html#exercises-1",
+    "title": "1  Percentages",
+    "section": "1.2 Exercises",
+    "text": "1.2 Exercises\n\n\n\n\n\n\nExercisePay rise two years in a row\n\n\n\n\n\n\nSara’s pay increases by \\(4\\ \\%\\) one year and \\(5\\ \\%\\) the next. By what percentage has her pay increased in total? Give your answer with two decimals.\n\nAnswer:  %\n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\nAnswerAnswer\n\n\n\n\n\n\n\\(1.04 \\cdot 1.05 = 1.092\\), so her pay has increased by \\(9.20\\ \\%\\).",
+    "crumbs": [
+      "Part I: TODO",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Percentages</span>"
+    ]
+  },
+  {
+    "objectID": "materials/1-percentages.html#summary-1",
+    "href": "materials/1-percentages.html#summary-1",
+    "title": "1  Percentages",
+    "section": "1.3 Summary",
+    "text": "1.3 Summary\n\nPercentages and growth factors\n\n\nPercentage share\n\\[\n\\frac{\\text{part}}{\\text{whole}} \\cdot 100\\ \\%\n\\]\n\n\nGrowth factor\n\\[\n1 \\pm \\frac{p}{100}\n\\]\n\n\nNew value\n\\[\n\\text{old} \\cdot \\text{growth factor}\n\\]\n\n\nOriginal value\n\\[\n\\frac{\\text{new}}{\\text{growth factor}}\n\\]\n\n\n\n\nFor several changes, multiply the growth factors.",
+    "crumbs": [
+      "Part I: TODO",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Percentages</span>"
+    ]
+  },
+  {
+    "objectID": "tests-and-exams.html",
+    "href": "tests-and-exams.html",
+    "title": "Appendix A — Tests and past exams",
+    "section": "",
+    "text": "A.1 Tests\nHere you will find tests and past exams in TODO: subject, which you can use to practise before tests and exams. Each exercise has a hint and an answer you can open when you get stuck or want to check your answer.\nComing later.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Tests and past exams</span>"
+    ]
+  },
+  {
+    "objectID": "tests-and-exams.html#past-exams",
+    "href": "tests-and-exams.html#past-exams",
+    "title": "Appendix A — Tests and past exams",
+    "section": "A.2 Past exams",
+    "text": "A.2 Past exams\nComing later.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Tests and past exams</span>"
+    ]
+  }
+]

@@ -1,0 +1,166 @@
+/* Classic style: the same fonts and accent colour as the problem booklets
+   (booklets/template/typst-template.typ). Text in CMU Concrete, code in CMU Typewriter, black
+   ink and one red-brown accent.
+   Optional: it is switched on with
+     format:
+       html:
+         css: style/classic.css
+   in _quarto.yml. Mathematics is still set by MathJax in its default font.
+   Quarto puts this file before style/styles.css, so the rules here have html in front to win. */
+
+@font-face {
+  font-family: "CMU Concrete";
+  src: url("fonts/cmunorm.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CMU Concrete";
+  src: url("fonts/cmunoti.woff") format("woff");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CMU Concrete";
+  src: url("fonts/cmunobx.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CMU Concrete";
+  src: url("fonts/cmunobi.woff") format("woff");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CMU Typewriter";
+  src: url("fonts/cmuntt.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CMU Typewriter";
+  src: url("fonts/cmuntb.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+html:root {
+  --classic-ink: #1c1b19;
+  --classic-accent: #9a3324;
+  --classic-accent-dark: #7a2619;
+  --classic-faint: #696969;
+  --classic-text: "CMU Concrete", Georgia, serif;
+  --classic-code: "CMU Typewriter", Menlo, Consolas, monospace;
+
+  /* The navigation bar, buttons, links and rule boxes follow the accent colour */
+  --brand-color: var(--classic-accent);
+  --brand-color-dark: var(--classic-accent-dark);
+  --bs-font-sans-serif: var(--classic-text);
+  --bs-body-font-family: var(--classic-text);
+  --bs-font-monospace: var(--classic-code);
+  --rule-bg: #f7ecea;
+}
+
+/* Concrete is lighter and narrower than ordinary screen fonts, so it is set a little larger */
+html body {
+  font-family: var(--classic-text);
+  font-size: 1.08rem;
+}
+
+html body:not(.quarto-dark) {
+  color: var(--classic-ink);
+}
+
+/* Headings: accent colour in light mode, normal weight as in the booklet */
+h1, h2, h3, h4, h5, h6,
+.quarto-secondary-nav-title,
+.navbar-title,
+.sidebar,
+.callout-title-container,
+.btn,
+input, button, select, textarea,
+.nav-tabs .nav-link {
+  font-family: var(--classic-text);
+}
+
+html body:not(.quarto-dark) h1,
+html body:not(.quarto-dark) h2,
+html body:not(.quarto-dark) h3,
+html body:not(.quarto-dark) h4,
+html body:not(.quarto-dark) h5,
+html body:not(.quarto-dark) h6,
+html body:not(.quarto-dark) .quarto-secondary-nav-title {
+  color: var(--classic-accent);
+}
+
+/* The number in front of headings in the accent colour, the text in ink (like the sections in the booklet) */
+html body:not(.quarto-dark) h1 .chapter-title,
+html body:not(.quarto-dark) h2,
+html body:not(.quarto-dark) h3 {
+  color: var(--classic-ink);
+}
+html body:not(.quarto-dark) .header-section-number,
+html body:not(.quarto-dark) .chapter-number {
+  color: var(--classic-accent);
+}
+
+/* Small labels ("Learning goals", "Exercises" etc.) in letter-spaced capitals, as in the booklet */
+h5.unnumbered {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* Code */
+code, pre, kbd, samp,
+.sourceCode,
+.cm-editor .cm-content,
+.cm-editor .cm-line {
+  font-family: var(--classic-code) !important;
+}
+
+/* Dark mode: a lighter variant of the accent */
+html body.quarto-dark {
+  --brand-color: #b5493a;
+  --brand-color-dark: #e39a8c;
+  --rule-color: #c9604f;
+  --rule-bg: #352220;
+}
+html body.quarto-dark .navbar,
+html body.quarto-dark .quarto-title-banner,
+html body.quarto-dark .color-navbar {
+  background-color: #4a1d16 !important;
+}
+html body.quarto-dark #TOC .nav-link.active,
+html body.quarto-dark #TOC .nav-link.active .header-section-number,
+html body.quarto-dark .sidebar .nav-link.active,
+html body.quarto-dark .sidebar-item-container .active {
+  color: #e39a8c;
+}
+/* The marked item in "On this page" (Quarto sets the colour with !important) */
+html body.quarto-dark .sidebar nav[role=doc-toc] ul > li > a.active,
+html body.quarto-dark .sidebar nav[role=doc-toc] ul > li > ul > li > a.active {
+  color: #e39a8c !important;
+  border-left-color: #e39a8c;
+}
+html body.quarto-dark h1,
+html body.quarto-dark h4,
+html body.quarto-dark h5,
+html body.quarto-dark h6,
+html body.quarto-dark .header-section-number,
+html body.quarto-dark .chapter-number {
+  color: #e39a8c;
+}
+html body.quarto-dark h2,
+html body.quarto-dark h3 {
+  color: #ece6dc;
+}
+html body.quarto-dark main a {
+  color: #e39a8c;
+}

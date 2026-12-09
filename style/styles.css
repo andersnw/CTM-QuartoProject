@@ -1,0 +1,433 @@
+/* Shared styles for the book.
+   Copyright © 2026 Anders Norhagen Wik. MIT License (see LICENSE). */
+
+/* ---------------------------------------------------------------------
+   Base colours. The book's colour (--brand-color) and a darker variant
+   for text. Everything else in the file builds on these, and
+   style/classic.css and dark mode (at the bottom) give them new values.
+   --------------------------------------------------------------------- */
+:root {
+  --brand-color: #00509e;
+  --brand-color-dark: #002c58;
+}
+
+/* Surfaces in the book's colour: the navigation bar, the title banner, the buttons and
+   the mark in front of code output. !important because the Bootstrap theme sets the
+   same properties with higher priority. */
+.navbar,
+.color-navbar,
+.quarto-title-banner,
+.bg-primary,
+.btn,
+.btn-primary {
+  background-color: var(--brand-color) !important;
+}
+.btn,
+.btn-primary {
+  border-color: var(--brand-color) !important;
+}
+.btn:hover,
+.btn-primary:hover {
+  background-color: var(--brand-color-dark) !important;
+  border-color: var(--brand-color-dark) !important;
+}
+pre.output::before {
+  background-color: var(--brand-color);
+}
+
+/* Text in the book's colour: links and headings. The active link in the dark
+   navigation bar is white. */
+a,
+.text-primary,
+h1, h2, h3, h4, h5, h6,
+.quarto-secondary-nav-title {
+  color: var(--brand-color-dark);
+}
+.navbar-dark .navbar-nav .nav-link.active {
+  color: #fff;
+}
+
+/* Rules, definitions and examples (filters/callouts.lua): their own colours and a label in front of the title */
+:root {
+  --rule-color: var(--brand-color);
+  --rule-bg: #e8f0f9;
+  --definition-color: #7b4fa0;
+  --definition-bg: #f3edf8;
+  --example-color: #c26a00;
+  --example-bg: #fdf3e6;
+  --solution-color: #28828a;
+  --solution-bg: #eaf3f3;
+}
+
+div.callout-rule.callout,
+div.callout-definition.callout,
+div.callout-example.callout {
+  border: 1px solid var(--callout-color);
+  border-left-width: 6px;
+}
+
+div.callout-example.callout {
+  --callout-color: var(--example-color);
+  border-color: var(--example-color);
+}
+
+div.callout-example.callout-style-default > .callout-header {
+  background-color: var(--example-bg);
+}
+
+div.callout-solution.callout {
+  border-left-color: var(--solution-color);
+}
+
+div.callout-solution.callout-style-default > .callout-header {
+  background-color: var(--solution-bg);
+}
+
+div.callout-rule.callout {
+  --callout-color: var(--rule-color);
+  border-color: var(--rule-color);
+}
+
+div.callout-definition.callout {
+  --callout-color: var(--definition-color);
+  border-color: var(--definition-color);
+}
+
+div.callout-rule.callout-style-default > .callout-header {
+  background-color: var(--rule-bg);
+}
+
+div.callout-definition.callout-style-default > .callout-header {
+  background-color: var(--definition-bg);
+}
+
+.callout-rule > .callout-header .callout-title-container::before,
+.callout-definition > .callout-header .callout-title-container::before,
+.callout-example > .callout-header .callout-title-container::before {
+  display: inline-block;
+  margin-right: 0.6em;
+  padding: 0.05em 0.5em;
+  border-radius: 0.25em;
+  color: #ffffff;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+
+.callout-rule > .callout-header .callout-title-container::before {
+  content: "Rule";
+  background-color: var(--rule-color);
+}
+
+.callout-definition > .callout-header .callout-title-container::before {
+  content: "Definition";
+  background-color: var(--definition-color);
+}
+
+.callout-example > .callout-header .callout-title-container::before {
+  content: "Example";
+  background-color: var(--example-color);
+}
+
+/* Runnable Python cells (filters/callouts.lua): collapsed box below the code problem */
+div.callout-code.callout {
+  border-left-color: #5a6b7b;
+}
+
+div.callout-code.callout-style-default > .callout-header {
+  background-color: #f1f3f5;
+}
+
+/* Link to the problem booklet at the top of each chapter, and to the slides at the top of a section */
+.booklet-link,
+.slides-link {
+  font-weight: 600;
+}
+
+/* Formula sheets in summaries: one box per formula, side by side on wide screens */
+.formula-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.9rem 1.25rem;
+  margin: 0.75rem 0 1.75rem;
+}
+
+.formula-sheet > .formula {
+  border-left: 3px solid var(--rule-color);
+  border-radius: 0.25rem;
+  background: #f7f9fc;
+  padding: 0.5rem 0.9rem 0.25rem;
+}
+
+.formula-sheet > .formula > p:first-child {
+  margin: 0;
+  color: #5b6662;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.formula-sheet > .formula mjx-container[display="true"] {
+  margin: 0.4rem 0 !important;
+}
+
+/* Formulas too wide for their box get two columns or the whole row (the classes are set by style/formula-sheet.html).
+   If the formula is wider than the whole page (mobile), it scrolls horizontally instead of being clipped. */
+.formula-sheet > .formula.wide {
+  grid-column: span 2;
+}
+
+.formula-sheet > .formula.full-width {
+  grid-column: 1 / -1;
+}
+
+.formula-sheet > .formula mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media (max-width: 576px) {
+  .formula-sheet > .formula {
+    padding-left: 0.6rem;
+    padding-right: 0.5rem;
+  }
+
+  .formula-sheet > .formula mjx-container[display="true"] {
+    font-size: 92% !important;
+  }
+}
+
+.formula-note {
+  border-radius: 0.4rem;
+  background: #fdf3e6;
+  padding: 0.5rem 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.formula-note ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+/* Mobile: compact top. The chapter title on one line in normal size, and less spacing. */
+@media (max-width: 991.98px) {
+  .navbar {
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+  }
+
+  .quarto-secondary-nav {
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+  }
+
+  .quarto-secondary-nav .container-fluid > a {
+    min-width: 0;
+  }
+
+  /* The menu and search buttons as simple icons, not large blue boxes */
+  .quarto-secondary-nav .btn {
+    background-color: transparent !important;
+    border: 0 !important;
+    color: var(--brand-color) !important;
+    padding: 0.2rem 0.6rem;
+    font-size: 1.25rem;
+  }
+
+  .quarto-secondary-nav-title {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Mobile: long formulas scroll sideways instead of making the whole page too wide */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+/* Mobile: text and figure side by side (.columns) are stacked */
+@media (max-width: 600px) {
+  .columns .column {
+    display: block;
+    width: 100% !important;
+  }
+}
+
+/* Printing to PDF from the browser's Print dialog */
+@media print {
+  /* Hide all navigation and tool "chrome" that does not belong on paper */
+  #quarto-header,
+  .quarto-secondary-nav,
+  #quarto-sidebar,
+  #quarto-sidebar-glass,
+  #TOC,
+  #quarto-margin-sidebar,
+  nav.page-navigation,
+  .sidebar-search,
+  footer.footer,
+  .code-copy-button,
+  .code-tools-button,
+  .exercise-loading-indicator,
+  .quarto-code-tools-button,
+  .back-to-top,
+  .callout-btn-toggle,
+  .callout-toggle {
+    display: none !important;
+  }
+
+  /* Let the content fill the whole page instead of the column next to the menu/TOC */
+  #quarto-content,
+  .page-columns,
+  .content {
+    display: block !important;
+    grid-template-columns: none !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  /* Always show hints and answers when printing, even if they are collapsed on screen */
+  .callout-collapse {
+    display: block !important;
+    height: auto !important;
+    visibility: visible !important;
+  }
+
+  /* Keep headings from being left alone at the bottom of a page */
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #555;
+  }
+}
+
+/* Interactive figures (interactives/*.html) as iframes in the chapters */
+iframe.interactive {
+  display: block;
+  width: 100%;
+  height: 1050px;
+  border: 0;
+}
+
+/* Dark mode (the toggle in the navigation bar, theme-dark.scss). Quarto sets the class quarto-dark on body.
+   The colours above are made for a light background and get dark variants here. */
+body.quarto-dark {
+  --brand-color: #3d85d1;
+  --brand-color-dark: #9cc7f5;
+  --rule-color: #5a9be0;
+  --rule-bg: #1d2b3d;
+  --definition-color: #b48ad6;
+  --definition-bg: #2a2235;
+  --example-color: #e09a4a;
+  --example-bg: #33281a;
+  --solution-color: #4fb3ba;
+  --solution-bg: #1c2e2e;
+}
+
+/* theme.scss gives dark body text; in dark mode it is overridden here, because styles.css is loaded last.
+   color-scheme gives dark scrollbars and form controls. */
+body.quarto-dark {
+  color: #dfe3e8;
+  color-scheme: dark;
+}
+
+body.quarto-dark .callout-exercise > .callout-header,
+body.quarto-dark .callout-hint > .callout-header,
+body.quarto-dark .callout-answer > .callout-header {
+  background-color: #2a3038;
+  color: #dfe3e8;
+}
+
+body.quarto-dark .callout-exercise > .callout-header .callout-title-container,
+body.quarto-dark .callout-hint > .callout-header .callout-title-container {
+  color: #dfe3e8;
+}
+
+body.quarto-dark .sidebar .chapter-number,
+body.quarto-dark #TOC .header-section-number,
+body.quarto-dark .sidebar .header-section-number {
+  color: #9aa5b1;
+}
+
+body.quarto-dark #TOC .nav-link.active,
+body.quarto-dark #TOC .nav-link.active .header-section-number,
+body.quarto-dark .sidebar .nav-link.active,
+body.quarto-dark .sidebar-item-container .active {
+  color: #9cc7f5;
+}
+
+body.quarto-dark .navbar,
+body.quarto-dark .quarto-title-banner,
+body.quarto-dark .color-navbar {
+  background-color: #0d2a4a !important;
+}
+
+body.quarto-dark div.callout-code.callout-style-default > .callout-header {
+  background-color: #262c33;
+}
+
+body.quarto-dark .formula-sheet > .formula {
+  background: #222a33;
+}
+
+body.quarto-dark .formula-sheet > .formula > p:first-child {
+  color: #a9b4bd;
+}
+
+body.quarto-dark .formula-note {
+  background: #33281a;
+}
+
+/* Matplotlib figures have a white background. A small radius makes the transition calmer. */
+body.quarto-dark .cell-output-display img {
+  border-radius: 0.3rem;
+}
+
+/* Animations (the shortcode {{< animation >}}, animations/): one video per
+   theme; only the one matching light or dark mode is shown. Quarto sets
+   .quarto-light/.quarto-dark on body. */
+figure.animation {
+  margin: 1.5rem auto;
+  max-width: 640px;
+}
+figure.animation video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+}
+body.quarto-dark figure.animation .animation-light,
+body:not(.quarto-dark) figure.animation .animation-dark {
+  display: none;
+}
+
+/* MathJax typesets formulas only when they come near the screen (style/mathjax.html). Until
+   then formulas get roughly their normal width, and display formulas roughly their normal
+   height, so the page does not jump when the student scrolls up (Safari does not adjust by
+   itself for content above the screen that changes height). */
+mjx-container:has(> mjx-lazy) {
+  display: inline-block;
+  min-width: var(--pending-width, 0);
+}
+
+.math.display > mjx-container:has(> mjx-lazy) {
+  display: block;
+  min-height: 2.35em;
+  margin: 0.4em 0;
+}
