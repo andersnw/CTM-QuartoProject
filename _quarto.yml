@@ -109,7 +109,8 @@ book:
   date: today
   # The address where the book is published. Used by the slides (QR code to the subsection).
   site-url: https://TODO.example.org
-  # favicon: "img/favicon.ico"
+  # School or university logo: in the navbar, and as the browser tab icon (see SETUP.md).
+  # favicon: img/logo.png
   search:
     location: sidebar
   bread-crumbs: false
@@ -118,6 +119,8 @@ book:
   navbar:
     pinned: false  # hides when scrolling down, returns when scrolling up (more room on mobile)
     title: "TODO: Subject name"
+    # logo: img/logo.png
+    # logo-alt: "TODO: School name"
   chapters:
     - part: "Introduction"
       chapters:

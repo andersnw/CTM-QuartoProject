@@ -105,7 +105,9 @@
 // subject: the name of the subject at the top of the first page (`subject:` in
 // booklets/_quarto.yml), e.g. "Mathematics 1".
 // formula-booklet: true gives only the title at the top, without the "Problem booklet · …" label.
-#let booklet(title: none, subtitle: none, chapter: none, subject: none, formula-booklet: false, format: "a4", no-blank-pages: false, lang: "en", doc) = {
+// logo: path to an image (school or university logo) shown at the top right of the first page,
+// relative to booklets/ (`booklet-logo:` in booklets/_quarto.yml). Keep the file inside booklets/.
+#let booklet(title: none, subtitle: none, chapter: none, subject: none, formula-booklet: false, format: "a4", no-blank-pages: false, lang: "en", logo: none, doc) = {
   assert(format in layouts, message: "booklet-format must be a4 or a5, not " + format)
   let o = layouts.at(format)
   let is-appendix = chapter != none and chapter.match(regex("^\d+\z")) == none
@@ -169,7 +171,7 @@
   // --- Title at the top of the first page (no separate cover) ----------
   block(width: 100%, below: 1.6em, {
     grid(
-      columns: (auto, 1fr),
+      columns: (auto, 1fr, auto),
       column-gutter: 16pt,
       align: bottom,
       if chapter != none {
@@ -182,6 +184,9 @@
         }
         block(text(size: o.title-size, name))
         v(0.35em)
+      },
+      if logo != none {
+        block(below: 0.5em, image(logo, height: o.title-size * 2.2))
       },
     )
     v(-0.2em)

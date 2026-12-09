@@ -35,8 +35,10 @@
 /animations/_media/
 /animations/__pycache__/
 
-# Source material (old tests etc.): do not publish
-/sources/
+# Source material (curriculum, past exams, notes, textbooks): never committed or published.
+# Only the README explaining the folder is committed.
+/sources/*
+!/sources/README.md
 
 # Slides are generated from the book (slides/make_slides.py), also in the deploy workflow
 /slides/[0-9]*-*.qmd

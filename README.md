@@ -12,7 +12,14 @@ quarto use template andersnw/CTM-QuartoProject
 
 Quarto asks which folder the project should go in, installs the extensions in `_extensions/` and copies the rest of the files. You can also press **Use this template** on GitHub to get a copy of the whole repository.
 
-The new project contains `SETUP.md`, a step-by-step guide from the template to your own book: subject and title, curriculum goals and plan, language (including decimal comma), publishing, which parts to keep, AI feedback and licence. Follow it by hand, or open the project with an AI coding assistant (Claude Code, Codex, Copilot, …): `AGENTS.md` tells it to go through `SETUP.md` first, asking you the questions and making the changes. `SETUP.md` is deleted when the setup is done.
+The new project contains `SETUP.md`, a guide from the template to your own book in four phases:
+
+1. **Questions:** subject and title, school logo, source material (curriculum, past exams, teaching notes, textbooks) in `sources/`, the number and length of lessons, language, notation, which parts to keep, AI feedback, publishing and licence.
+2. **Structure and first subsection:** the chapter plan is built from the curriculum, the material and the lessons, and the first subsection is written in full.
+3. **Review:** the structure, the navigation and the first subsection are reviewed and improved until the first subsection is approved. It then replaces the example chapter as the template for the rest of the book.
+4. **Building the book:** one subsection or chapter at a time, each approved before the next.
+
+Follow it by hand, or open the project with an AI coding assistant (Claude Code, Codex, Copilot, …): `AGENTS.md` tells it to go through `SETUP.md` first, asking you the questions and making the changes. `SETUP.md` is deleted when phase 3 is done.
 
 ## Writing with an AI assistant
 

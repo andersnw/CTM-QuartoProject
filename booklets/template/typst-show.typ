@@ -22,6 +22,9 @@ $endif$
 $if(subject)$
   subject: "$subject$",
 $endif$
+$if(booklet-logo)$
+  logo: "$booklet-logo$",
+$endif$
 $if(lang)$
   lang: "$lang$",
 $endif$

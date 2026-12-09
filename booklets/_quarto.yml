@@ -10,6 +10,10 @@ lang: en
 # TODO: The name of the subject at the top of the booklets ("Problem booklet · …").
 subject: "TODO: Subject name"
 
+# School or university logo at the top right of the first page. The path is relative to
+# booklets/, and the file must be inside booklets/ (e.g. template/logo.png).
+# booklet-logo: template/logo.png
+
 # The filter, the template (typst-template.typ) and the fonts are in booklets/template/.
 filters:
   - template/booklet.lua

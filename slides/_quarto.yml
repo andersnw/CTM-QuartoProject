@@ -26,6 +26,8 @@ format:
     width: 1100
     height: 700
     include-after-body: qr.html
+    # School or university logo in the bottom right corner of every slide.
+    # logo: ../img/logo.png
 
 execute:
   echo: true
