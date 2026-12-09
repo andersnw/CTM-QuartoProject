@@ -12,16 +12,7 @@ quarto use template andersnw/CTM-QuartoProject
 
 Quarto asks which folder the project should go in, installs the extensions in `_extensions/` and copies the rest of the files. You can also press **Use this template** on GitHub to get a copy of the whole repository.
 
-Then fill in everything marked `TODO`:
-
-1. `_quarto.yml`: the title (two places), the author and `site-url`.
-2. `booklets/_quarto.yml` and `class-tests/template.typ`: the subject name.
-3. `index.md`: the subject name and an overview of the chapters.
-4. `AGENTS.md`: the subject name, the subject's notation and any rules of your own.
-5. `syllabus.md`: the curriculum goals and the plan for the subsections.
-6. `materials/` and `booklets/`: replace the example chapter `1-percentages.qmd` (and `materials/_chapters.yml`) with the subject's own chapters.
-
-The book is in English (`lang: en`). For another language, change `lang` in `_quarto.yml`, `booklets/_quarto.yml` and `slides/_quarto.yml`, and the fixed headings in `booklets/template/booklet.lua` and `slides/make_slides.py`.
+The new project contains `SETUP.md`, a step-by-step guide from the template to your own book: subject and title, curriculum goals and plan, language (including decimal comma), publishing, which parts to keep, AI feedback and licence. Follow it by hand, or open the project with an AI coding assistant (Claude Code, Codex, Copilot, …): `AGENTS.md` tells it to go through `SETUP.md` first, asking you the questions and making the changes. `SETUP.md` is deleted when the setup is done.
 
 ## Writing with an AI assistant
 

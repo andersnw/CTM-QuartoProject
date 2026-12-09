@@ -1,3 +1,5 @@
+**If `SETUP.md` exists, the project has not been set up yet: follow `SETUP.md` before anything else.** (Exception: when working on the template repository CTM-QuartoProject itself, where `SETUP.md` belongs.)
+
 This book is a textbook in TODO: subject (TODO: level and curriculum). The curriculum decides the content (see syllabus.md).
 
 When you write:
