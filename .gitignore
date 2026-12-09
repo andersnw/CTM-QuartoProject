@@ -1,0 +1,42 @@
+/.quarto/
+**/*.quarto_ipynb
+*.quarto_ipynb_*
+
+# Python virtual environment
+.venv/
+
+# Quarto build output
+/_site/
+/_freeze/
+/site_libs/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Windows Zone.Identifier metadata (WSL)
+*:Zone.Identifier
+
+# Drafts folder, not part of the Quarto project
+/drafts/
+
+/.luarc.json
+
+# Problem booklets, slides and class tests: build output
+/booklets/_output/
+/slides/_output/
+/class-tests/_output/
+
+# The STACK runtime (built with _extensions/ctm-stack/stage-native.py, see features.md)
+/_ctm-stack-native/
+
+# Manim: virtual environment and intermediate files (the videos animations/*.mp4 are committed)
+/.venv-manim/
+/animations/_media/
+/animations/__pycache__/
+
+# Source material (old tests etc.): do not publish
+/sources/
+
+# Slides are generated from the book (slides/make_slides.py), also in the deploy workflow
+/slides/[0-9]*-*.qmd

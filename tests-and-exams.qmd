@@ -1,0 +1,17 @@
+# Tests and past exams
+
+Here you will find tests and past exams in TODO: subject, which you can use to practise before tests and exams. Each exercise has a hint and an answer you can open when you get stuck or want to check your answer.
+
+<!-- Write the exercises as in the chapters: .callout-exercise with .callout-hint and
+     .callout-answer, preferably with answer fields (math-exercise). Put images from the exam
+     papers in exams/<paper>/, e.g. ![](exams/example-2027/figure.png){fig-alt="..."}.
+     The class tests in class-tests/ are written in Typst and are not published
+     (see class-tests/README.md). -->
+
+## Tests
+
+Coming later.
+
+## Past exams
+
+Coming later.

@@ -1,0 +1,21 @@
+# Files that are not copied when someone creates a project with `quarto use template`.
+# README.md and LICENSE are never copied. Files starting with a dot are included by the last line.
+_site
+_freeze
+booklets/_output
+slides/_output
+class-tests/_output
+slides/1-1-1.qmd
+.venv
+**/.quarto
+.git
+.vscode
+.DS_Store
+**/.DS_Store
+# Include .gitignore and .github/ (the deploy workflow), which Quarto otherwise skips.
+!.*
+# Quarto skips AGENTS.md and CLAUDE.md in templates by default; include them (the writing rules
+# for the book, for AI coding assistants).
+!AGENTS.md
+!CLAUDE.md
+.luarc.json

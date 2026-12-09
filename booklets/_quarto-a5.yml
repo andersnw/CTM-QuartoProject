@@ -1,0 +1,10 @@
+# Profile for the A5 booklets: quarto render booklets --profile a5
+# A5 pages printed as a "booklet" on A4 sheets at 100 %.
+# The PDFs go to _output/a5/. The formula booklet is only made in A4.
+project:
+  output-dir: _output/a5
+  render:
+    - "*.qmd"
+    - "!formula-booklet.qmd"
+
+booklet-format: a5

@@ -1,0 +1,31 @@
+# Slides (Reveal.js), one set per section. A separate Quarto project, independent of the book.
+# Make the source files with `python3 slides/make_slides.py 1.1.1` and build with `quarto render slides`.
+project:
+  type: default
+  output-dir: _output
+
+lang: en
+
+# JSXGraph figures from the book (```{.jsxgraph}) are drawn on the slides too, with the same
+# JSXGraph version as in the book (_extensions/ctm-assessment/jsxgraph-pins.yml).
+filters:
+  - slides.lua
+  - ../_extensions/jsxgraph/lua/jsxgraph.lua
+
+jsxgraph:
+  src_jxg: https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/distrib/jsxgraphcore.js
+  src_css: https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/distrib/jsxgraph.css
+
+format:
+  revealjs:
+    theme: [default, slides.scss]
+    slide-number: true
+    chalkboard: true        # draw on the slides (key C) or on a blank board (key B)
+    menu: true
+    transition: none
+    width: 1100
+    height: 700
+    include-after-body: qr.html
+
+execute:
+  echo: true

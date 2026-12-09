@@ -1,0 +1,36 @@
+# Problem booklets: one booklet per chapter, for printing (PDF).
+# This is a separate Quarto project, independent of the book. Build with: quarto render booklets
+# The A5 edition (printed as a booklet on A4 sheets): quarto render booklets --profile a5 (see _quarto-a5.yml)
+project:
+  type: default
+  output-dir: _output
+
+lang: en
+
+# TODO: The name of the subject at the top of the booklets ("Problem booklet · …").
+subject: "TODO: Subject name"
+
+# The filter, the template (typst-template.typ) and the fonts are in booklets/template/.
+filters:
+  - template/booklet.lua
+
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2.2cm
+      y: 2.2cm
+    # The look (fonts, colours, columns, running heads) is in booklets/template/typst-template.typ,
+    # used by the template partial typst-show.typ. The columns are made there: formula sheet and
+    # answers in three, problems in two (in A5: two and one, see _quarto-a5.yml).
+    columns: 1
+    template-partials:
+      - template/typst-template.typ
+      - template/typst-show.typ
+    # Code in the booklets is set in one colour by the template, without Quarto's syntax colours.
+    syntax-highlighting: none
+    # The fonts (CMU Concrete for text, Euler Math for mathematics and CMU Typewriter for
+    # code) are in booklets/template/fonts/, so the booklets look the same on every machine
+    # and in GitHub Actions.
+    font-paths:
+      - template/fonts

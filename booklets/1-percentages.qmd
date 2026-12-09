@@ -1,0 +1,82 @@
+---
+title: "Problem booklet 1"
+subtitle: "Percentages"
+chapter: 1
+---
+
+<!-- Example booklet from the template. A finished booklet has 15–20 problems per section
+     (see AGENTS.md). The formula sheet and the examples from the book are inserted
+     automatically. -->
+
+The headings refer to the sections of the book. First comes a formula sheet for the whole chapter. Under each heading are worked examples with solutions, followed by problems to solve without aids. The answers are at the back.
+
+## 1.1.1 Percentages and growth factors
+
+::: {.problem}
+What percentage is
+
+a) $15$ of $60$?
+b) $9$ of $12$?
+
+::: {.answer}
+a) $25\ \%$
+b) $75\ \%$
+:::
+:::
+
+::: {.problem}
+Find the growth factor.
+
+a) An increase of $20\ \%$
+b) A decrease of $15\ \%$
+c) An increase of $2\ \%$
+
+::: {.answer}
+a) $1.20$
+b) $0.85$
+c) $1.02$
+:::
+:::
+
+::: {.problem}
+An item costs $250$ euros.
+
+a) What is the price after an increase of $20\ \%$?
+b) What is the price after a decrease of $20\ \%$?
+
+::: {.answer}
+a) $250 \cdot 1.20 = 300$ euros
+b) $250 \cdot 0.80 = 200$ euros
+:::
+:::
+
+::: {.problem}
+After a $15\ \%$ discount an item costs $340$ euros. What did it cost before the discount?
+
+::: {.answer}
+$\dfrac{340}{0.85} = 400$ euros
+:::
+:::
+
+::: {.problem}
+A price falls by $10\ \%$ twice. By how many percent has the price fallen in total?
+
+::: {.answer}
+$0.90 \cdot 0.90 = 0.81$, so the price has fallen by $19\ \%$.
+:::
+:::
+
+::: {.problem}
+What is the output?
+
+```python
+x = 50
+for i in range(3):
+    x = x * 0.8
+print(x)
+```
+
+::: {.answer}
+`25.6`, because $50 \cdot 0.8^3 = 25.6$.
+:::
+:::

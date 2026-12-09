@@ -1,0 +1,29 @@
+<!-- Interactive figures (iframe.interactive, from interactives/) get the height of their
+     content, so they get neither their own scrollbar nor empty space below. The figures are
+     on the same site as the book, so the page can read the height directly. Without the
+     script, the height in styles.css is used. -->
+<script>
+(function () {
+  function fit(frame) {
+    let doc;
+    try { doc = frame.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.body) return;
+    // The height of body (not the whole document), otherwise the frame could never shrink.
+    const set = () => {
+      const style = doc.defaultView.getComputedStyle(doc.body);
+      const h = Math.ceil(doc.body.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom));
+      if (h > 0) frame.style.height = h + "px";
+    };
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(doc.body);
+  }
+  function start() {
+    document.querySelectorAll("iframe.interactive").forEach((frame) => {
+      frame.addEventListener("load", () => fit(frame));
+      if (frame.contentDocument && frame.contentDocument.readyState === "complete") fit(frame);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>

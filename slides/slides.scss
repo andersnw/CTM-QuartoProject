@@ -1,0 +1,113 @@
+/*-- scss:defaults --*/
+$presentation-heading-color: #002c58;
+$link-color: #00509e;
+$presentation-font-size-root: 34px;
+
+/*-- scss:rules --*/
+:root {
+  --rule-color: #00509e;
+  --rule-bg: #e8f0f9;
+  --definition-color: #7b4fa0;
+  --definition-bg: #f3edf8;
+  --example-color: #c26a00;
+  --solution-color: #28828a;
+  --solution-bg: #eaf3f3;
+}
+
+/* Rule, definition and solution, with the same colours as in the book */
+.callout.callout-rule,
+.callout.callout-definition,
+.callout.callout-solution {
+  border-left-width: 6px !important;
+}
+
+.callout.callout-rule { border-color: var(--rule-color) !important; }
+.callout.callout-rule .callout-header { background-color: var(--rule-bg) !important; }
+.callout.callout-definition { border-color: var(--definition-color) !important; }
+.callout.callout-definition .callout-header { background-color: var(--definition-bg) !important; }
+.callout.callout-solution { border-color: var(--solution-color) !important; }
+.callout.callout-solution .callout-header { background-color: var(--solution-bg) !important; }
+
+/* Rules and definitions: a coloured panel, with the label in front of the slide title */
+.box-rule,
+.box-definition {
+  border-left: 6px solid var(--rule-color);
+  border-radius: 0.3rem;
+  background: var(--rule-bg);
+  padding: 0.4em 0.9em;
+}
+
+.box-definition {
+  border-left-color: var(--definition-color);
+  background: var(--definition-bg);
+}
+
+.reveal .slides section.rule > h2::before,
+.reveal .slides section.definition > h2::before,
+.reveal .slides section.example > h2::before {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0.05em 0.45em;
+  border-radius: 0.25em;
+  color: #ffffff;
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 0.2em;
+}
+
+.reveal .slides section.rule > h2::before { content: "Rule"; background-color: var(--rule-color); }
+.reveal .slides section.definition > h2::before { content: "Definition"; background-color: var(--definition-color); }
+.reveal .slides section.example > h2::before { content: "Example"; background-color: var(--example-color); }
+
+/* Boxes and code: Quarto makes them small in Reveal.js, but they must be readable from the back of the classroom. */
+.reveal div.callout {
+  font-size: 0.85em !important;
+}
+
+.reveal div.callout .callout-title-container {
+  font-size: 1em;
+}
+
+.reveal pre code {
+  font-size: 0.9em;
+  line-height: 1.3;
+}
+
+/* The formula sheet */
+.formula-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.formula-sheet > .formula {
+  border-left: 3px solid var(--rule-color);
+  border-radius: 0.25rem;
+  background: #f7f9fc;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75em;
+}
+
+.formula-sheet > .formula > p:first-child {
+  margin: 0;
+  color: #5b6662;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.formula-note {
+  font-size: 0.7em;
+}
+
+.reveal .slides section.summary {
+  font-size: 0.9em;
+}
+
+/* QR code to the section */
+.qr svg {
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+}

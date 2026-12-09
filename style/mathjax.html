@@ -1,0 +1,33 @@
+<script>
+  // MathJax typesets only the mathematics that is on or near the screen (ui/lazy), the rest
+  // when the student scrolls there. A chapter has thousands of formulas, also in collapsed
+  // examples, hints and tabs, and typesetting everything at once made the page slow for a
+  // long time after loading on mobile.
+  // Formulas that are waiting get roughly the right width (from the number of characters), so
+  // paragraphs do not grow when the formulas are inserted. Otherwise the page jumps when the
+  // student scrolls up in Safari, which does not adjust by itself for content above the
+  // screen that changes height (see styles.css).
+  window.MathJax = {
+    loader: { load: ["ui/lazy"] },
+    options: { lazyMargin: "1000px" },
+    startup: {
+      pageReady() {
+        return MathJax.startup.defaultPageReady().then(() => {
+          try {
+            for (const m of MathJax.startup.document.math) {
+              const c = m.typesetRoot;
+              if (!c?.querySelector(":scope > mjx-lazy")) continue;
+              // Roughly the number of characters shown: commands such as \frac and \left do
+              // not count, other commands (\pi, \cdot) count as one character.
+              const chars = String(m.math)
+                .replace(/\\(?:d?frac|left|right|mathrm|text|operatorname|vec|sqrt|[,;:! ])/g, "")
+                .replace(/\\[a-zA-Z]+/g, "x")
+                .replace(/[{}^_\s]/g, "").length;
+              c.style.setProperty("--pending-width", `${(0.52 * chars).toFixed(1)}em`);
+            }
+          } catch {}
+        });
+      },
+    },
+  };
+</script>

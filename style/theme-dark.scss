@@ -1,0 +1,19 @@
+/* Dark theme layer on top of darkly (see theme in _quarto.yml). The variables here win over
+   theme.scss, which otherwise gives dark text and dark headings. */
+
+/*-- scss:defaults --*/
+$body-bg: #1b1f24;
+$body-color: #dfe3e8;
+$link-color: #9cc7f5;
+$navbar-bg: #0d2a4a;
+$primary: #3d85d1;
+
+/*-- scss:rules --*/
+body {
+  color: $body-color;
+}
+
+.quarto-secondary-nav-title,
+h1, h2, h3, h4, h5, h6 {
+  color: #9cc7f5;
+}

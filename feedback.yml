@@ -1,0 +1,29 @@
+# Instructions for the AI feedback (CTM ai-feedback), used by every exercise in the book.
+# Loaded in _quarto.yml (ai-feedback: policy-files). An exercise can choose another policy with
+# `#| feedback-policy: <name>`.
+#
+# Each press of "Feedback" moves on to the next step, and the last step is repeated.
+# A new Check or Run starts from the first step again.
+ai-feedback:
+  policies:
+    # Default: helps the student move on without giving away the answer.
+    coach:
+      max-words: 120
+      steps:
+        - step-prompt: >-
+            Ask one concrete question that helps the student find the next step on their own.
+            Do not give the answer, and do not calculate anything for the student.
+        - step-prompt: >-
+            Point to where in the working or the code it goes wrong, and explain the idea
+            using the concepts and method from the theory before the exercise. Do not give
+            the answer.
+        - step-prompt: >-
+            Show the first step of a solution, and let the student do the rest.
+
+    # For "explain" and "justify" exercises: assesses a text the student has written.
+    assessment:
+      max-words: 150
+      steps:
+        - step-prompt: >-
+            Say what is good about the answer, and what is missing for the justification to
+            be complete. Do not write a model answer.

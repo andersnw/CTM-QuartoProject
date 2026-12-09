@@ -1,0 +1,533 @@
+---
+title: "Percentages"
+---
+
+<!-- Example chapter from the template. It shows the template for a chapter and a subsection
+     (see AGENTS.md) with all the parts: definition, rule, examples with hints and solutions,
+     interactive figure (JSXGraph), common mistakes, exercises with answer fields (math-exercise),
+     coding exercises (py-exercise and runnable Python), challenges and formula sheet.
+     Replace it with the subject's own chapters. -->
+
+Percentages are everywhere: discounts in shops, interest in the bank, support in opinion polls and concentrations in the lab. This chapter is a short review of percentages with growth factors, which you will need later in the book.
+
+[{{< fa file-pdf >}} Download the problem booklet for chapter 1 (PDF)](../booklets/_output/1-percentages.pdf){.booklet-link}: formula sheet, worked examples and problems with answers, for working without a computer.
+
+#### Learning goals
+
+After working through this chapter you should be able to
+
+- calculate percentage shares,
+- use growth factors for percentage increases and decreases, also several in a row,
+- read and change simple Python code that calculates with percentages.
+
+## Percentages
+
+This section has one subsection. We review what a percentage means, and introduce the growth factor, which makes it easy to calculate with several percentage changes in a row.
+
+### Percentages and growth factors
+
+<!--
+The subsection is planned for one 90-minute lesson. Suggested timing:
+- 5 min: Introduction (discount on a discount).
+- 30 min: Theory with examples, in front of the class. Students can try the examples themselves before opening the hint and solution.
+- 50 min: Students work. Level 1 → level 2 → coding exercises → challenges for those who finish.
+- 5 min: Summary.
+-->
+
+A sweater costs $400$ euros. In the sale you first get $25\ \%$ off, and at the till you get an extra $20\ \%$ off. Is that the same as $45\ \%$ off?
+
+The first discount gives $400 - 100 = 300$ euros. The extra discount is $20\ \%$ of $300$ euros, which is $60$ euros, so you pay $240$ euros. With $45\ \%$ off you would have paid $220$ euros. The second discount is taken from a lower price, so the discounts cannot be added. The growth factor makes calculations like this easy.
+
+#### Learning goals
+
+After this subsection you should be able to
+
+- explain what a percentage means, and calculate a percentage share,
+- find the growth factor for a percentage increase or decrease,
+- calculate the new value and the original value with a growth factor,
+- calculate with several percentage changes in a row,
+- read and change simple Python code that calculates with percentages.
+
+#### Percentage as a share
+
+Per cent means "out of a hundred". That $75\ \%$ of the students have passed means that $75$ out of every $100$ students have passed, a share of $\frac{75}{100} = 0.75$.
+
+::: {.callout-definition}
+## Percentage share
+
+When a part of a whole is written as a percentage,
+
+$$
+\text{percentage share} = \frac{\text{part}}{\text{whole}} \cdot 100\ \%
+$$
+:::
+
+::: {.callout-example}
+## Share of a class
+
+In a class of $24$ students, $18$ have handed in the assignment. What percentage has handed it in?
+
+::: {.callout-hint}
+The part is those who have handed in. The whole is the entire class.
+:::
+
+::: {.callout-solution}
+$$
+\frac{18}{24} \cdot 100\ \% = 0.75 \cdot 100\ \% = 75\ \%
+$$
+:::
+:::
+
+#### Growth factor
+
+If a price increases by $15\ \%$, the new price is the old price plus $15\ \%$ of it, which is $100\ \% + 15\ \% = 115\ \%$ of the old price. Taking $115\ \%$ of a number is the same as multiplying by $1.15$. In the same way, a decrease of $25\ \%$ is the same as taking $75\ \%$ of the number, that is, multiplying by $0.75$.
+
+::: {.callout-rule}
+## Growth factor
+
+For an increase of $p\ \%$ the growth factor is $1 + \dfrac{p}{100}$, and for a decrease of $p\ \%$ the growth factor is $1 - \dfrac{p}{100}$. Then
+
+$$
+\text{new value} = \text{old value} \cdot \text{growth factor}
+$$
+
+For several changes in a row, the growth factors are multiplied.
+:::
+
+Drag the slider and see how the growth factor controls the graph of $1000 \cdot v^x$. What happens when $v$ is less than $1$, equal to $1$ and greater than $1$?
+
+```{.jsxgraph width="600" height="360" style="max-width:100%; border:1px solid #ddd; border-radius:8px;"}
+var board = JXG.JSXGraph.initBoard(BOARDID, {
+  boundingbox: [-1.5, 3200, 21, -350], axis: true,
+  showNavigation: false, showCopyright: false
+});
+var v = board.create('slider', [[2, 2900], [10, 2900], [0.8, 1.05, 1.2]],
+  {name: 'v', snapWidth: 0.01, digits: 2});
+board.create('functiongraph',
+  [function (x) { return 1000 * Math.pow(v.Value(), x); }, 0, 20],
+  {strokeWidth: 2});
+```
+
+::: {.callout-example}
+## Price increase with a growth factor
+
+Renting a bike costs $400$ euros per week. The price increases by $15\ \%$. What is the new price?
+
+::: {.callout-hint}
+Find the growth factor first.
+:::
+
+::: {.callout-solution}
+The growth factor is $1 + 0.15 = 1.15$, so the new price is
+
+$$
+400 \cdot 1.15 = 460 \text{ euros}
+$$
+:::
+:::
+
+::: {.callout-example}
+## Discount on a discount
+
+Calculate the price of the sweater from the start of the subsection with growth factors. What is the total discount as a percentage?
+
+::: {.callout-hint}
+A discount of $25\ \%$ gives the growth factor $0.75$. Multiply the growth factors.
+:::
+
+::: {.callout-solution}
+$$
+400 \cdot 0.75 \cdot 0.80 = 400 \cdot 0.60 = 240 \text{ euros}
+$$
+
+The total growth factor is $0.60$, so the price is $60\ \%$ of the original. The total discount is $40\ \%$, not $45\ \%$.
+:::
+:::
+
+::: {.callout-example}
+## Interest in Python
+
+You put $10\,000$ euros in the bank at $3\ \%$ interest per year. Write a program that calculates how much you have after $10$ years.
+
+::: {.callout-hint}
+Each year the amount is multiplied by the growth factor $1.03$. Use a `for` loop.
+:::
+
+::: {.callout-solution}
+```{pyodide-python}
+#| open: true
+amount = 10000
+for year in range(10):
+    amount = amount * 1.03
+print(round(amount, 2))
+```
+
+After $10$ years you have about $13\,439$ euros. That is the same as $10\,000 \cdot 1.03^{10}$.
+:::
+:::
+
+#### Original value
+
+If we know the new value and the growth factor, we find the old value by dividing by the growth factor:
+
+$$
+\text{old value} = \frac{\text{new value}}{\text{growth factor}}
+$$
+
+::: {.callout-example}
+## Price before an increase
+
+After an increase of $25\ \%$, a ticket costs $500$ euros. What did it cost before?
+
+::: {.callout-hint}
+The new price is the old price multiplied by $1.25$.
+:::
+
+::: {.callout-solution}
+$$
+\frac{500}{1.25} = 400 \text{ euros}
+$$
+
+Note that $25\ \%$ of $500$ euros is $125$ euros, but $500 - 125 = 375$ euros is the wrong answer: the increase was $25\ \%$ of the old price, not of the new one.
+:::
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Percentage changes in a row cannot be added: $25\ \%$ and then $20\ \%$ off is $40\ \%$, not $45\ \%$.
+- The growth factor includes the original: an increase of $12\ \%$ gives $1.12$, not $0.12$.
+- The original value is found by dividing by the growth factor, not by subtracting the percentage of the new value.
+:::
+
+
+#### Exercises
+
+Start at level 1. When you can do most of the exercises on a level, move on to the next. The challenges at the end are for you if you want to try something harder.
+
+Write your answer in the answer field and press **Check**. If you get stuck, **Feedback** gives you a message you can paste into an AI chat.
+
+##### Level 1 {.unnumbered .unlisted}
+
+::: {.callout-exercise}
+## Calculate the percentage share
+
+```{math-exercise}
+#| label: percentage-share
+#| field-labels: a, b, c
+#| context-text: Typical mistakes are dividing the whole by the part (400 in a) and forgetting to multiply by 100 (0.35 in b).
+What percentage is
+
+a) $12$ out of $48$? _[25] %
+b) $7$ out of $20$? _[35] %
+c) $45$ out of $60$? _[75] %
+```
+
+::: {.callout-answer}
+a) $\dfrac{12}{48} \cdot 100\ \% = 25\ \%$
+b) $\dfrac{7}{20} \cdot 100\ \% = 35\ \%$
+c) $\dfrac{45}{60} \cdot 100\ \% = 75\ \%$
+:::
+:::
+
+::: {.callout-exercise}
+## Find the growth factor
+
+```{math-exercise}
+#| label: find-growth-factor
+#| field-labels: a, b, c, d
+#| context-text: Typical mistakes are leaving out the original (0.12 instead of 1.12) and writing 3 % as 0.3.
+Find the growth factor.
+
+a) An increase of $12\ \%$: _[1.12]
+b) A decrease of $12\ \%$: _[0.88]
+c) An increase of $150\ \%$: _[2.5]
+d) A decrease of $3\ \%$: _[0.97]
+```
+
+::: {.callout-answer}
+a) $1 + 0.12 = 1.12$
+b) $1 - 0.12 = 0.88$
+c) $1 + 1.50 = 2.50$
+d) $1 - 0.03 = 0.97$
+:::
+:::
+
+::: {.callout-exercise}
+## Interpret the growth factor
+
+```{math-exercise}
+#| label: interpret-growth-factor
+A price is multiplied by the growth factor $0.95$. By what percentage does the price decrease? _[5] %
+```
+
+::: {.callout-answer}
+The price decreases by $5\ \%$, because $0.95 = 1 - 0.05$. The new price is $95\ \%$ of the old one.
+:::
+:::
+
+##### Level 2 {.unnumbered .unlisted}
+
+::: {.callout-exercise}
+## Up and down
+
+```{math-exercise}
+#| label: up-and-down
+#| context-text: Many answer 800, thinking the changes cancel out, but the second change is taken from a higher price.
+An item costs $800$ euros. The price first increases by $10\ \%$ and then decreases by $10\ \%$. What is the final price? _[792] euros
+```
+
+::: {.callout-answer}
+$800 \cdot 1.10 \cdot 0.90 = 800 \cdot 0.99 = 792$ euros. The decrease is taken from $880$ euros, so it is larger than the increase.
+:::
+:::
+
+::: {.callout-exercise}
+## Find the price before the discount
+
+```{math-exercise}
+#| label: price-before-discount
+#| context-text: Typical mistakes are 576 (the discount taken from 480 euros) and 384 (the discount subtracted once more).
+After a $20\ \%$ discount, a jacket costs $480$ euros. What did the jacket cost before the discount? _[600] euros
+```
+
+::: {.callout-answer}
+The growth factor is $0.80$, so the price before the discount was $\dfrac{480}{0.80} = 600$ euros.
+:::
+:::
+
+::: {.callout-exercise}
+## Find the mistake
+
+```{math-exercise}
+#| label: find-the-mistake
+#| context-text: The answer 50 is Sam's mistake. The answer 56 is the price as a share of the original, not the discount.
+Sam writes: "An item first gets $30\ \%$ off and then $20\ \%$ off. That is $50\ \%$ off in total."
+What is the actual total discount as a percentage? _[44] %
+```
+
+::: {.callout-answer}
+The second discount is taken from a price that has already been reduced, so the discounts cannot be added. The total growth factor is $0.70 \cdot 0.80 = 0.56$, so the price is $56\ \%$ of the original, and the total discount is $44\ \%$.
+:::
+:::
+
+##### Coding exercises {.unnumbered .unlisted}
+
+Solve the first exercise without a computer. Use the code cell after the exercise to check your answer afterwards.
+
+::: {.callout-exercise}
+## Compound interest in Python
+
+What is the output when the program below is run?
+
+```python
+amount = 1000
+for year in range(1, 4):
+    amount = amount * 1.1
+    print(year, round(amount))
+```
+
+```{math-exercise}
+#| label: compound-interest-output
+#| context-text: Typical mistakes are 1300 (interest taken only from 1000 euros) and 1210 (only two rounds of the loop).
+Write the last number in the output: _[1331]
+```
+
+::: {.callout-answer}
+```
+1 1100
+2 1210
+3 1331
+```
+
+The amount is multiplied by the growth factor $1.1$ each year, so after three years it is $1000 \cdot 1.1^3 = 1331$.
+:::
+:::
+
+```{pyodide-python}
+amount = 1000
+for year in range(1, 4):
+    amount = amount * 1.1
+    print(year, round(amount))
+```
+
+::: {.callout-exercise}
+## New price with a growth factor
+
+Complete the function `new_price` so that it gives the price after a change of `p` per cent. A decrease has a negative `p`. Press **Check** to test the code.
+
+```{py-exercise}
+#| label: new-price
+#| task: Complete new_price(price, p) so that it returns the price after a change of p per cent (a negative p is a decrease), using the growth factor 1 + p/100.
+def new_price(price, p):
+    growth_factor = ______
+    return price * growth_factor
+
+## TESTS ##
+assert abs(new_price(400, 15) - 460) < 1e-9, "An increase of 15 % on 400 euros should give 460 euros."
+assert abs(new_price(400, -25) - 300) < 1e-9, "A decrease of 25 % on 400 euros should give 300 euros."
+assert abs(new_price(80, 0) - 80) < 1e-9, "No change should give the same price."
+```
+
+::: {.callout-answer}
+```python
+def new_price(price, p):
+    growth_factor = 1 + p / 100
+    return price * growth_factor
+```
+:::
+:::
+
+##### Challenges {.unnumbered .unlisted}
+
+::: {.callout-exercise}
+## When has the amount doubled?
+
+```{math-exercise}
+#| label: doubled
+#| context-text: The answer 14 comes from calculating 100/7, which only holds if the interest is taken from the starting amount.
+An amount grows by $7\ \%$ per year. After how many whole years has the amount doubled or more? _[11] years
+```
+
+::: {.callout-hint}
+Find the smallest $n$ such that $1.07^n \geq 2$. Try your way, or change the program in the exercise above.
+:::
+
+::: {.callout-answer}
+We look for the smallest $n$ with $1.07^n \geq 2$. Since $1.07^{10} \approx 1.97$ and $1.07^{11} \approx 2.10$, the amount has doubled after $11$ years.
+:::
+:::
+
+::: {.callout-exercise}
+## Why does it get smaller?
+
+Show that an increase of $p\ \%$ followed by a decrease of $p\ \%$ always gives a lower value than the one you started with (when $p > 0$).
+
+```{math-exercise}
+#| label: why-smaller
+#| vars: r
+#| form: expanded
+Write $r = \frac{p}{100}$. Expand the total growth factor $(1 + r)(1 - r)$: __[1 - r**2]
+```
+
+::: {.callout-hint}
+Use the difference of two squares, or multiply out the brackets term by term.
+:::
+
+::: {.callout-answer}
+With $r = \frac{p}{100}$ the total growth factor is
+
+$$
+(1 + r)(1 - r) = 1 - r^2
+$$
+
+Since $r > 0$, $r^2 > 0$, so $1 - r^2 < 1$. The new value is therefore always lower than the original.
+:::
+:::
+
+#### Summary
+
+:::: {.formula-sheet}
+
+::: {.formula}
+Percentage share
+
+$$
+\frac{\text{part}}{\text{whole}} \cdot 100\ \%
+$$
+:::
+
+::: {.formula}
+Growth factor for an increase
+
+$$
+1 + \frac{p}{100}
+$$
+:::
+
+::: {.formula}
+Growth factor for a decrease
+
+$$
+1 - \frac{p}{100}
+$$
+:::
+
+::: {.formula}
+New value
+
+$$
+\text{old} \cdot \text{growth factor}
+$$
+:::
+
+::::
+
+::: {.formula-note}
+- Several changes in a row: multiply the growth factors. The percentages cannot be added.
+- Original value: divide the new value by the growth factor.
+:::
+
+## Exercises
+
+::: {.callout-exercise}
+## Pay rise two years in a row
+
+Sara's pay increases by $4\ \%$ one year and $5\ \%$ the next. By what percentage has her pay increased in total? Give your answer with two decimals.
+
+```{math-exercise}
+#| label: pay-rise
+#| mode: numeric
+#| decplaces: 2
+#| context-text: Typical mistakes are 9 (the percentages added) and 1.092 (the growth factor, not the percentage).
+Answer: _[9.2] %
+```
+
+::: {.callout-answer}
+$1.04 \cdot 1.05 = 1.092$, so her pay has increased by $9.20\ \%$.
+:::
+:::
+
+## Summary
+
+#### Percentages and growth factors
+
+:::: {.formula-sheet}
+
+::: {.formula}
+Percentage share
+
+$$
+\frac{\text{part}}{\text{whole}} \cdot 100\ \%
+$$
+:::
+
+::: {.formula}
+Growth factor
+
+$$
+1 \pm \frac{p}{100}
+$$
+:::
+
+::: {.formula}
+New value
+
+$$
+\text{old} \cdot \text{growth factor}
+$$
+:::
+
+::: {.formula}
+Original value
+
+$$
+\frac{\text{new}}{\text{growth factor}}
+$$
+:::
+
+::::
+
+::: {.formula-note}
+- For several changes, multiply the growth factors.
+:::

@@ -1,0 +1,7 @@
+# The chapters of the book, one .qmd per chapter. The example chapter shows the template for a
+# subsection; replace it with the subject's own chapters.
+book:
+  chapters:
+    - part: "Part I: TODO"
+      chapters:
+        - materials/1-percentages.qmd

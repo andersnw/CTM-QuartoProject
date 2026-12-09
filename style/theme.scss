@@ -1,0 +1,79 @@
+/* The base theme on top of Bootstrap (the Quarto themes default and darkly).
+   Copyright © 2026 Anders Norhagen Wik. MIT License (see LICENSE).
+
+   Used in _quarto.yml: light theme [default, style/theme.scss] and dark theme
+   [darkly, style/theme-dark.scss, style/theme.scss]. Quarto reverses the order of the
+   variable sections, so theme-dark.scss wins over the variables here in dark mode.
+   Colours that should be easy to change per book or style (the book's colour, rule boxes
+   etc.) are CSS variables in styles.css and style/. */
+
+/*-- scss:defaults --*/
+
+// The book's colour and text. styles.css uses the same values as CSS variables.
+$primary: #00509e !default;
+$body-color: #16181b !default;
+$link-color: #002c58 !default;
+$navbar-bg: #00509e !default;
+$navbar-fg: #ffffff !default;
+
+// Quarto's built-in boxes (callout-note, -warning etc.). Warning and caution are
+// red, because the book uses callout-warning for common mistakes.
+$callout-color-note: #8b929a !default;
+$callout-color-tip: #2b8a6e !default;
+$callout-color-important: #2b6cb0 !default;
+$callout-color-warning: #c8322b !default;
+$callout-color-caution: #c8322b !default;
+
+/*-- scss:rules --*/
+
+// Navigation and footer
+.navbar-title {
+  padding-left: 1.25rem;
+}
+.sidebar .nav-link.active,
+.sidebar-item-container .active {
+  font-weight: 700;
+}
+.nav-footer {
+  font-size: 1rem;
+}
+
+// A little room at the bottom of boxes, and no double margin when a box is inside another
+.callout.callout-style-default .callout-body {
+  padding-bottom: 0.5rem;
+}
+.callout.callout-titled .callout-body > :last-child:not(.sourceCode),
+.callout.callout-titled .callout-body > div > :last-child:not(.sourceCode) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+// Exercises, hints and answers (the callout-exercise filter): a stripe on the left edge,
+// a light top and an icon in front of the title (Bootstrap Icons, which Quarto always loads).
+$exercise-icons: (
+  exercise: ("\f4cb", $callout-color-note, #f8f8f7),   // pencil
+  hint: ("\f46b", #6c757d, #f8f8f7),                    // light bulb
+  answer: ("\f52a", #28828a, #eaf3f3),                  // magnifier
+);
+
+@each $type, $values in $exercise-icons {
+  $icon: nth($values, 1);
+  div.callout-#{$type}.callout {
+    border-left-color: nth($values, 2);
+  }
+  div.callout-#{$type}.callout-style-default > .callout-header {
+    background-color: nth($values, 3);
+  }
+  .callout-#{$type} > .callout-header::before {
+    content: $icon;
+    font-family: "bootstrap-icons";
+    margin-right: 0.6rem;
+  }
+}
+
+// Figures centred, with a thin line below
+.figure {
+  text-align: center;
+  text-indent: 0;
+  border-bottom: 1px solid $border-color;
+}

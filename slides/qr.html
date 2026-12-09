@@ -1,0 +1,10 @@
+<!-- QR code to the section in the book on the "Your turn" slide (make_slides.py). -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  document.querySelectorAll(".qr[data-url]").forEach((box) => {
+    const qr = qrcode(0, "M");
+    qr.addData(box.dataset.url);
+    qr.make();
+    box.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
+  });
+</script>

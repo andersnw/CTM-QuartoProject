@@ -1,0 +1,54 @@
+name: Render and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      # STACK questions ({.stack-question}) need the STACK runtime and Node 22 or 24.
+      # Uncomment when the book gets STACK questions (see features.md).
+      # - uses: actions/setup-node@v7
+      #   with:
+      #     node-version: "22"
+      # - name: Stage STACK
+      #   run: python _extensions/ctm-stack/stage-native.py --download --output _ctm-stack-native
+
+      # The problem booklets are built first, so the PDFs are included in the book
+      # (resources in _quarto.yml).
+      - name: Build problem booklets
+        run: |
+          quarto render booklets
+          quarto render booklets --profile a5
+
+      # The slides are generated from the subsections of the book. Add more subsections after 1.1.1.
+      - name: Build slides
+        run: |
+          python slides/make_slides.py 1.1.1
+          quarto render slides
+
+      - name: Render the Quarto project
+        run: quarto render
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site

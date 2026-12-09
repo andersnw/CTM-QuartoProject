@@ -1,0 +1,127 @@
+# TODO: Fill in the title (three places: book: title, navbar: title and booklets/_quarto.yml),
+# the author and site-url.
+# See features.md for what is set up beyond standard Quarto.
+project:
+  type: book
+  output-dir: _site
+  resources:
+    - interactives/*.html
+    # Problem booklets (PDF), in A4 and as an A5 booklet. Built with `quarto render booklets`
+    # and `quarto render booklets --profile a5` before the book is built.
+    - booklets/_output/*.pdf
+    - booklets/_output/a5/*.pdf
+    # Slides (Reveal.js). Built with slides/make_slides.py and `quarto render slides`.
+    - slides/_output/**
+    # Animations (Manim). Built with animations/make.sh, see animations/README.md.
+    - animations/*.mp4
+    - animations/*.png
+  render:
+    - index.md
+    - materials/*.qmd
+    - tests-and-exams.qmd
+    - "!materials/*/no_render"
+
+lang: en
+
+# The filters run in this order:
+#   1. filters/callouts.lua: boxes for rules, definitions and examples, and runnable
+#      Python cells in a collapsed box.
+#   2. callout-exercise: exercises (.callout-exercise) with hints and answers.
+#   3. ctm-assessment: the CTM extensions (answer fields, Python exercises, runnable Python,
+#      JSXGraph, STACK and AI feedback). It loads the other CTM extensions itself.
+filters:
+  - filters/callouts.lua
+  - callout-exercise
+  - ctm-assessment
+
+# The shortcode {{< animation name "alt text" >}} for Manim animations (see animations/README.md).
+shortcodes:
+  - filters/animation.lua
+
+format:
+  html:
+    toc: true
+    number-sections: true
+    number-depth: 3
+    code-link: true
+    code-copy: true
+    lightbox: true
+    toc-expand: true
+    toc-title: "On this page"
+    # A slightly wider main column (Quarto: 250/800/250 px), giving formulas, graphs and code
+    # cells more room. Reader mode hides the side columns completely.
+    grid:
+      sidebar-width: 230px
+      body-width: 900px
+      margin-width: 230px
+    fig-format: svg
+    # Light and dark theme. Quarto then adds a light/dark toggle to the navbar.
+    theme:
+      light: [default, style/theme.scss]
+      # theme-dark.scss comes before theme.scss: Quarto reverses the order of the variable
+      # layers, so the first layer wins.
+      dark: [darkly, style/theme-dark.scss, style/theme.scss]
+    # Classic style: the same fonts and accent colour as the problem booklets. Remove
+    # classic.css for Quarto's default font.
+    css:
+      - style/classic.css
+      - style/styles.css
+    include-in-header:
+      - style/mathjax.html
+    include-after-body:
+      - style/iframe-height.html
+      - style/formula-sheet.html
+
+# Exercises (callout-exercise): unnumbered, collapsed at the start, and the answer can be opened.
+exercises:
+  number: false
+  collapse: true
+  hide-answers: false
+
+# Runnable Python in the browser (pyodide-interaktiv). Packages imported in the code are also
+# loaded when needed.
+pyodide:
+  packages:
+    - numpy
+  feedback: true
+
+py-exercise:
+  feedback: true
+
+# AI feedback (CTM). With `mode: copy` the "Feedback" button builds a ready-made message that
+# the student pastes into an AI chat they already use; no keys or accounts are needed.
+# The feedback instructions are in feedback.yml. See features.md for connecting the school's
+# own AI service. Never put API keys here: Quarto metadata is published.
+ai-feedback:
+  mode: copy
+  policy-files: feedback.yml
+  policy: coach
+
+execute:
+  freeze: auto
+
+metadata-files:
+  - "materials/_chapters.yml"
+
+book:
+  title: "TODO: Subject name"
+  author: "TODO: Author"
+  date: today
+  # The address where the book is published. Used by the slides (QR code to the subsection).
+  site-url: https://TODO.example.org
+  # favicon: "img/favicon.ico"
+  search:
+    location: sidebar
+  bread-crumbs: false
+  reader-mode: true  # navbar button that hides the sidebars (reader mode)
+  page-navigation: true
+  navbar:
+    pinned: false  # hides when scrolling down, returns when scrolling up (more room on mobile)
+    title: "TODO: Subject name"
+  chapters:
+    - part: "Introduction"
+      chapters:
+        - text: "Overview"
+          href: index.md
+  appendices:
+    - href: tests-and-exams.qmd

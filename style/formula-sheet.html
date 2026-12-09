@@ -1,0 +1,55 @@
+<!--
+Formula sheets (.formula-sheet > .formula): the boxes sit in a grid with several columns on
+wide screens. A formula wider than its box would be clipped. After MathJax has typeset the
+formulas, such boxes get the class "wide", which gives them two columns, or "full-width",
+which gives them the whole row (style/styles.css). Checked again when the window is resized,
+since the number of columns then changes.
+-->
+<script>
+(function () {
+  function tooWide(box) {
+    return Array.prototype.some.call(box.querySelectorAll("mjx-container"), function (m) {
+      return m.scrollWidth > m.clientWidth + 1;
+    });
+  }
+
+  // First two columns ("wide"), and the whole row ("full-width") only if that is not enough.
+  // With only two columns, two columns is the same as the whole row. With one column
+  // (mobile), "span 2" would create an extra column, so the whole row is used instead.
+  function adjust() {
+    document.querySelectorAll(".formula-sheet").forEach(function (sheet) {
+      var columns = getComputedStyle(sheet).gridTemplateColumns.split(" ").length;
+      sheet.querySelectorAll(":scope > .formula").forEach(function (box) {
+        box.classList.remove("wide", "full-width");
+        if (!tooWide(box)) return;
+        if (columns > 2) box.classList.add("wide");
+        if (columns <= 2 || tooWide(box)) box.classList.add("full-width");
+      });
+    });
+  }
+
+  // MathJax loads asynchronously. Wait until startup.promise exists (the formulas are
+  // typeset when it resolves).
+  function whenMathJaxReady(f, tries) {
+    var mj = window.MathJax;
+    if (mj && mj.startup && mj.startup.promise) return mj.startup.promise.then(f);
+    if ((tries || 0) > 100) return f();
+    setTimeout(function () { whenMathJaxReady(f, (tries || 0) + 1); }, 100);
+  }
+
+  function start() {
+    if (!document.querySelector(".formula-sheet")) return;
+    whenMathJaxReady(function () {
+      adjust();
+      var timer;
+      window.addEventListener("resize", function () {
+        clearTimeout(timer);
+        timer = setTimeout(adjust, 150);
+      });
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
