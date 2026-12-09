@@ -7,7 +7,7 @@ This project was just created from the template [CTM-QuartoProject](https://gith
 3. **Review**: the structure, the navigation and the first subsection are reviewed and improved until the first subsection is approved. It then becomes the template for the rest of the book.
 4. **Building the book**: one subsection or chapter at a time, each approved before the next.
 
-Follow it by hand as a checklist, or ask an AI coding assistant to do it. **This file is deleted at the end of phase 3.**
+Follow it by hand as a checklist, or ask an AI coding assistant to do it: open the project, start a chat and write **"Run SETUP.md"** (in Claude Code you can also type `/setup-book`). The assistant does not start on its own; it waits for your first message. **This file is deleted at the end of phase 3.**
 
 ## For an AI assistant
 

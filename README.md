@@ -19,7 +19,7 @@ The new project contains `SETUP.md`, a guide from the template to your own book 
 3. **Review:** the structure, the navigation and the first subsection are reviewed and improved until the first subsection is approved. It then replaces the example chapter as the template for the rest of the book.
 4. **Building the book:** one subsection or chapter at a time, each approved before the next.
 
-Follow it by hand, or open the project with an AI coding assistant (Claude Code, Codex, Copilot, …): `AGENTS.md` tells it to go through `SETUP.md` first, asking you the questions and making the changes. `SETUP.md` is deleted when phase 3 is done.
+Follow it by hand, or open the project with an AI coding assistant (Claude Code, Codex, Copilot, …) and write **"Run SETUP.md"** (in Claude Code also `/setup-book`). The assistant asks you the questions and makes the changes. `AGENTS.md` also tells it to offer the setup in its first reply, whatever you write. `SETUP.md` is deleted when phase 3 is done.
 
 ## Writing with an AI assistant
 

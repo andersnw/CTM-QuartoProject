@@ -19,3 +19,4 @@ slides/1-1-1.qmd
 !AGENTS.md
 !CLAUDE.md
 .luarc.json
+.claude/settings.local.json

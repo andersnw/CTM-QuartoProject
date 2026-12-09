@@ -42,3 +42,6 @@
 
 # Slides are generated from the book (slides/make_slides.py), also in the deploy workflow
 /slides/[0-9]*-*.qmd
+
+# Claude Code: personal settings are not shared (the commands in .claude/commands/ are)
+/.claude/settings.local.json

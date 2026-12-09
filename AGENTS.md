@@ -1,4 +1,4 @@
-**If `SETUP.md` exists, the project has not been set up yet: follow `SETUP.md` before anything else.** (Exception: when working on the template repository CTM-QuartoProject itself, where `SETUP.md` belongs.)
+**If `SETUP.md` exists, the project has not been set up yet.** In your first reply, whatever the user writes, tell them this and offer to start the setup in `SETUP.md`; then follow `SETUP.md` before any other work. (Exception: when working on the template repository CTM-QuartoProject itself, where `SETUP.md` belongs.)
 
 This book is a textbook in TODO: subject (TODO: level and curriculum). The curriculum decides the content (see syllabus.md).
 
