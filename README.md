@@ -49,4 +49,4 @@ See [features.md](features.md) for everything added beyond standard Quarto, with
 
 ## Licence
 
-The template is licensed under [MIT](LICENSE). The extensions in `_extensions/` and the fonts have their own licences; the CTM extensions are AGPL-3.0-or-later. Choose your own licence for the content of the book you write.
+The template is licensed under [MIT](LICENSE). The extensions in `_extensions/` and the fonts have their own licences; the CTM extensions are AGPL-3.0-or-later. Choose your own licence for the content of the book you write. `LICENSE-template.txt` has the same licence text and is copied into new projects by `quarto use template` (Quarto never copies `LICENSE`), so the template's licence notice follows the template files.
