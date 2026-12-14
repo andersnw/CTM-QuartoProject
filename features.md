@@ -31,7 +31,7 @@ python3 build.py slides 1.1.1
 python3 build.py preview
 ```
 
-`build.py` works the same on Windows, macOS and Linux (on Windows write `py` or `python` instead of `python3`) and uses the packages in `.venv` without activating it. `python3 build.py all` does what the deploy does: booklets, slides and book. The chapters are run through Jupyter when the book is built (for ```` ```{python} ```` cells with figures), so `requirements.txt` must be installed.
+`build.py` works the same on Windows, macOS and Linux, in any terminal (bash is not needed; `bash` on the code blocks only gives colours). On Windows write `py` or `python` instead of `python3`) and uses the packages in `.venv` without activating it. `python3 build.py all` does what the deploy does: booklets, slides and book. The chapters are run through Jupyter when the book is built (for ```` ```{python} ```` cells with figures), so `requirements.txt` must be installed.
 
 All scripts in the project are written in Python, not bash, so that they run on every system. Files are read and written as UTF-8, and `.gitattributes` gives all files LF line endings.
 
