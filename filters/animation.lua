@@ -2,7 +2,7 @@
 --
 -- The videos are in the project's animations/ folder as <name>-light.mp4 and
 -- <name>-dark.mp4, with the posters <name>-light.png and <name>-dark.png (made with
--- animations/make.sh). Both videos are inserted, and style/styles.css shows the one that
+-- animations/make.py). Both videos are inserted, and style/styles.css shows the one that
 -- matches light or dark mode. The alt text describes what the animation shows, for screen
 -- readers. In formats other than HTML (e.g. the booklets) the shortcode disappears.
 

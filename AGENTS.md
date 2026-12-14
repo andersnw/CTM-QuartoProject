@@ -53,7 +53,7 @@ When you write:
   - 15–20 problems per subsection, from easy to hard, with simple coding problems ("What is the output?") where suitable. No hints; the booklet must work on paper.
   - The PDF has two columns, and each problem is kept together in one column. Fractions are shown large (like `\dfrac`), so write fractions in exponents with a slash, e.g. `x^{2/3}`.
   - The formula sheet from the chapter's `## Summary` and the examples (`.callout-example`) from each subsection in the book are inserted into the booklet automatically: the formula sheet first, and the examples with solutions under each subsection heading. Examples with code are left out. Do not write them into the booklet by hand.
-  - Build with `quarto render booklets` before building the book. The PDFs end up in `booklets/_output/` and are copied into the website (`resources` in `_quarto.yml`).
+  - Build with `python build.py booklets` (or `quarto render booklets`) before building the book. The PDFs end up in `booklets/_output/` and are copied into the website (`resources` in `_quarto.yml`).
   - Each chapter has a link to its booklet right after the introduction: `[{{< fa file-pdf >}} Download the problem booklet for chapter N (PDF)](../booklets/_output/<file name>.pdf){.booklet-link}`.
 - Exercises. All exercises are in the qmd chapters (no notebooks).
   - Questions with only a few possible answers (yes/no, "increases or decreases?") are rewritten so the answer is a number or expression ("By what percentage does the price decrease?"), or get `#| mode: string_ci` with the word as the answer. math-exercise has no multiple choice.
@@ -66,7 +66,7 @@ When you write:
   - All Python code and all output in answers must have been run and checked.
 - The setup: The filters and styles are in `filters/` and `style/`, the booklet template in `booklets/template/`, and the CTM extensions in `_extensions/`. CTM is updated with `quarto add https://erasmus-ctm.github.io/ctm-assessment/ctm-assessment.zip` (see features.md). Do not change files in `_extensions/` directly, except callout-exercise (see features.md).
 - Animations: Short Manim animations (no sound, under about 30 s) where a concept is a movement or a limiting process. The scenes, the style and the build script are in `animations/`, and the shortcode `{{< animation name "alt text" >}}` in `filters/animation.lua` (see `animations/README.md`). Put the animation right after the rule or definition it illustrates, with a sentence before it about what the student should look for.
-- Slides: Generated from the subsections with `python3 slides/make_slides.py 1.1.1` and never written by hand. Correct the book and generate them again.
+- Slides: Generated from the subsections with `python build.py slides 1.1.1` (works on Windows, macOS and Linux; all scripts in the project are Python, never bash) and never written by hand. Correct the book and generate them again.
 - Mobile: Many students read on their phones. Keep code lines short (under about 45 characters), avoid wide tables, and write long formula collections with one formula per line.
 - Syllabus: [syllabus.md](syllabus.md) decides what the book should cover. It shows each planned subsection with content, curriculum goals and status. Before writing a new subsection: check the plan there, and update the status (✅/📝/⬜) when it is written. Items marked ⚠️ must be clarified with the user first.
   - Do not copy text, examples or exercises from other textbooks or learning resources.

@@ -25,14 +25,15 @@ The project is a Quarto book with boxes for rules, definitions and examples, for
 ## Build locally
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-quarto render booklets
-quarto render booklets --profile a5
-python3 slides/make_slides.py 1.1.1 && quarto render slides
-quarto preview
+python3 build.py setup       # once: makes .venv and installs requirements.txt
+python3 build.py booklets    # A4 and A5
+python3 build.py slides 1.1.1
+python3 build.py preview
 ```
 
-The chapters are run through Jupyter when the book is built (for ```` ```{python} ```` cells with figures), so `requirements.txt` must be installed.
+`build.py` works the same on Windows, macOS and Linux (on Windows write `py` or `python` instead of `python3`) and uses the packages in `.venv` without activating it. `python3 build.py all` does what the deploy does: booklets, slides and book. The chapters are run through Jupyter when the book is built (for ```` ```{python} ```` cells with figures), so `requirements.txt` must be installed.
+
+All scripts in the project are written in Python, not bash, so that they run on every system. Files are read and written as UTF-8, and `.gitattributes` gives all files LF line endings.
 
 ## Answer fields (math-exercise)
 
@@ -193,7 +194,7 @@ Build with `quarto render booklets` (A4) and `quarto render booklets --profile a
 
 ## Slides (`slides/`)
 
-`python3 slides/make_slides.py 1.1.1` reads the subsection from `materials/` and writes `slides/1-1-1.qmd`, and `quarto render slides` builds them into `slides/_output/`. Slides are never written by hand: correct the book, and generate them again.
+`python build.py slides 1.1.1` (or `python slides/make_slides.py 1.1.1` and `quarto render slides`) reads the subsection from `materials/` and writes `slides/1-1-1.qmd`, and `quarto render slides` builds them into `slides/_output/`. Slides are never written by hand: correct the book, and generate them again.
 
 - Structure: title, learning goals (with the suggested timing as speaker notes), introduction, theory, rules and definitions with labels, one slide per example with hint and solution as steps, common mistakes, "Your turn" with a QR code to the subsection and the problem numbers in the booklet, and the formula sheet.
 - The subject name and the address of the book (for the QR code) are taken from `book: title` and `book: site-url` in `_quarto.yml`.
@@ -202,7 +203,7 @@ Build with `quarto render booklets` (A4) and `quarto render booklets --profile a
 
 ## Class tests (`class-tests/`)
 
-Class tests are written in Typst with the template `class-tests/template.typ` and built with `class-tests/build.sh`. The same file gives the test and the answer key with marking guide. The folder is not published. See `class-tests/README.md`.
+Class tests are written in Typst with the template `class-tests/template.typ` and built with `python class-tests/build.py`. The same file gives the test and the answer key with marking guide. The folder is not published. See `class-tests/README.md`.
 
 ## Animations (`animations/`)
 

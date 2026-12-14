@@ -1,0 +1,12 @@
+# Same line endings on Windows, macOS and Linux (the scripts and filters read the files as text).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.pdf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.zip binary

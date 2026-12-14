@@ -1,6 +1,6 @@
 """Makes slides (Reveal.js) for sections of the book.
 
-Usage: python3 slides/make_slides.py 1.1.1 [2.3.2 ...]
+Usage: python slides/make_slides.py 1.1.1 [2.3.2 ...]
 
 The script reads the section from materials/<chapter>.qmd and writes slides/<1-1-1>.qmd.
 Slides are never written by hand: fix the book, and make the slides again. Python cells stay
@@ -25,7 +25,7 @@ SUMMARY = "Summary"
 
 def _from_quarto(key):
     """The first value of `key:` in _quarto.yml (book: title and site-url)."""
-    m = re.search(rf"^\s+{key}:\s*\"?([^\"\n#]+?)\"?\s*(#.*)?$", (ROOT / "_quarto.yml").read_text(), re.M)
+    m = re.search(rf"^\s+{key}:\s*\"?([^\"\n#]+?)\"?\s*(#.*)?$", (ROOT / "_quarto.yml").read_text(encoding="utf-8"), re.M)
     return m.group(1).strip() if m else ""
 
 
@@ -142,7 +142,7 @@ def continues(b):
 def find_section(number):
     chapter = number.split(".")[0]
     file = next((ROOT / "materials").glob(f"{chapter}-*.qmd"))
-    all_blocks = blocks(file.read_text().split("\n"))
+    all_blocks = blocks(file.read_text(encoding="utf-8").splitlines())
     part = section = 0
     start = end = None
     title = None
@@ -169,7 +169,7 @@ def book_link(file, number):
     html = ROOT / "_site" / "materials" / (file.stem + ".html")
     anchor = ""
     if html.exists():
-        m = re.search(rf'<section id="([^"]+)" class="level3[^"]*" data-number="{re.escape(number)}"', html.read_text())
+        m = re.search(rf'<section id="([^"]+)" class="level3[^"]*" data-number="{re.escape(number)}"', html.read_text(encoding="utf-8"))
         if m:
             anchor = "#" + m.group(1)
     return f"{BOOK_URL}/{file.stem}.html{anchor}"
@@ -181,7 +181,7 @@ def booklet_problems(file, number):
     if not booklet.exists():
         return None
     chapter, counter, first, last, active = number.split(".")[0], 0, None, None, False
-    for line in booklet.read_text().split("\n"):
+    for line in booklet.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
             active = line.startswith(f"## {number} ")
         elif line.startswith("::: {.problem}"):
@@ -325,7 +325,8 @@ footer: "[{full_title}]({link})"
     out_text = "\n".join(source).replace("```{pyodide-python}", "```{python}")
     out_text = re.sub(r"(```\{python\}\n)#\|\s*open:\s*true\s*\n", r"\1", out_text)
     # Reveal.js does not load the MathJax extension for \cancel automatically.
-    out.write_text(out_text.replace("\\cancel{", "\\require{cancel}\\cancel{"))
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(out_text.replace("\\cancel{", "\\require{cancel}\\cancel{"))
     print("Wrote", out.relative_to(ROOT), f"({len(slides) + 4} slides)")
 
 

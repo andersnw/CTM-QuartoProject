@@ -158,12 +158,10 @@ Ask which subsection to write first (usually 1.1.1). Read the relevant source ma
 Then build and check it:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-source .venv/bin/activate
-quarto render booklets
-quarto render booklets --profile a5
-python3 slides/make_slides.py 1.1.1 && quarto render slides
-quarto preview
+python3 build.py setup      # on Windows: py build.py setup
+python3 build.py booklets
+python3 build.py slides 1.1.1
+python3 build.py preview
 ```
 
 Check that the page renders without errors, that each answer field says it is correct for the right answer (and accepts equivalent answers), that the code exercises pass with the solution and fail with the starter code, that the Python output in the answers is what the code prints, and that the booklet PDF opens from the chapter link. Skip the slide lines if slides were removed.

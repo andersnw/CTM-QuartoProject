@@ -7,12 +7,12 @@ The tests are written directly in [Typst](https://typst.app/docs/), independent 
 ## Building
 
 ```bash
-./build.sh                          # all the tests
-./build.sh 2026-11-topic            # one test → _output/2026-11-topic.pdf and -answers.pdf
-./build.sh --watch 2026-11-topic    # rebuilds every time you save (answer key: see below)
+python build.py                     # all the tests
+python build.py 2026-11-topic       # one test → _output/2026-11-topic.pdf and -answers.pdf
+python build.py --watch 2026-11-topic # rebuilds every time you save (answer key: see below)
 ```
 
-The script uses `typst` if it is installed, otherwise the Typst that comes with Quarto (`quarto typst`). The first time, the package clean-math-paper is downloaded from Typst Universe. After that it is stored locally.
+Run the commands from `class-tests/` (on macOS and Linux, `python3`). The script uses `typst` if it is installed, otherwise the Typst that comes with Quarto (`quarto typst`). The first time, the package clean-math-paper is downloaded from Typst Universe. After that it is stored locally.
 
 The answer key is the same file, built with `--input answers=yes`:
 
@@ -29,7 +29,7 @@ In VS Code, the extension **Tinymist** gives a live preview while you write.
 |---|---|
 | `template.typ` | The shared template: `test`, `problem`, `part` and `marking`. Richly commented. |
 | `YYYY-MM-topic.typ` | One file per test. |
-| `build.sh` | Builds the test and the answer key. |
+| `build.py` | Builds the test and the answer key. |
 
 ## A new test
 

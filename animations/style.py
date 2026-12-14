@@ -1,8 +1,8 @@
 """Shared style for the Manim animations: the book's colours in light and dark mode.
 
-The scenes import from here (`from style import INK, ACCENT, ...`); animations/make.sh puts
+The scenes import from here (`from style import INK, ACCENT, ...`); animations/make.py puts
 this folder on PYTHONPATH. The theme is chosen with the environment variable THEME (light
-or dark). make.sh renders each scene in both themes, and the shortcode {{< animation >}}
+or dark). make.py renders each scene in both themes, and the shortcode {{< animation >}}
 shows the one that matches the reader's mode.
 
 The colours are taken from style/theme.scss, style/theme-dark.scss and style/classic.css.

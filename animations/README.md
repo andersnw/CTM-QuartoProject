@@ -9,7 +9,7 @@ The animations are shown only in the online book. In the booklets the shortcode 
 | File | What |
 |---|---|
 | `style.py` | The book's colours for light and dark mode (`BG`, `INK`, `FAINT`, `ACCENT`, `BLUE`, `GREEN`), the 4:3 format and `num()` for numbers in MathTex. The theme is chosen with `THEME=light\|dark`. |
-| `make.sh` | Renders a scene in both themes and makes poster images. |
+| `make.py` | Renders a scene in both themes and makes poster images. |
 | `../filters/animation.lua` | The shortcode `{{< animation >}}`, registered under `shortcodes:` in `_quarto.yml`. |
 | `../style/styles.css` | `figure.animation`: shows the video that matches the mode. |
 
@@ -19,10 +19,26 @@ Manim gets its own virtual environment in the project root, separate from `.venv
 
 ```bash
 python3 -m venv .venv-manim
-.venv-manim/bin/pip install manim
 ```
 
-Manim also needs LaTeX, ffmpeg and the development packages for Cairo and Pango (macOS: `brew install cairo pango pkgconf ffmpeg`, Ubuntu: `libcairo2-dev libpango1.0-dev`).
+Then install Manim in it. The path to `pip` differs:
+
+| System | Command |
+|---|---|
+| macOS, Linux | `.venv-manim/bin/pip install manim` |
+| Windows (PowerShell) | `.venv-manim\Scripts\pip install manim` |
+
+(On Windows, write `py` or `python` instead of `python3`.) `make.py` finds Manim in `.venv-manim` on every system.
+
+Manim also needs LaTeX, ffmpeg, and the Cairo and Pango libraries:
+
+| System | Install |
+|---|---|
+| macOS | `brew install cairo pango pkgconf ffmpeg` and [MacTeX](https://www.tug.org/mactex/) or `brew install --cask basictex` |
+| Ubuntu/Debian | `sudo apt install libcairo2-dev libpango1.0-dev ffmpeg texlive-latex-extra` |
+| Windows | `winget install Gyan.FFmpeg` and [MiKTeX](https://miktex.org/download). Cairo and Pango come with the Manim wheels. |
+
+See the [Manim installation guide](https://docs.manim.community/en/stable/installation.html) if something is missing.
 
 ## Making an animation
 
@@ -40,8 +56,8 @@ class MyScene(Scene):
 Make the videos from the project root:
 
 ```bash
-animations/make.sh animations/integration.py RiemannSums        # full quality (1440×1080)
-animations/make.sh animations/integration.py RiemannSums -ql    # quick draft
+python animations/make.py animations/integration.py RiemannSums        # full quality (1440×1080)
+python animations/make.py animations/integration.py RiemannSums -ql    # quick draft
 ```
 
 This gives `animations/riemannsums-{light,dark}.{mp4,png}`, which are committed. The intermediate files go to `animations/_media/<scene>/`, so several scenes can be rendered at the same time.

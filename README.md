@@ -27,11 +27,15 @@ Follow it by hand, or open the project with an AI coding assistant (Claude Code,
 
 ## Build locally
 
+Install [Quarto](https://quarto.org/docs/get-started/) and [Python](https://www.python.org/downloads/) (3.12 or newer). The same commands work on Windows, macOS and Linux (on Windows write `py` or `python` instead of `python3`):
+
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-quarto render booklets
-quarto preview
+python3 build.py setup      # once: makes .venv and installs requirements.txt
+python3 build.py preview    # live preview of the book
+python3 build.py all        # booklets, slides and book, like the deploy
 ```
+
+`python3 build.py` lists all the commands (`booklets`, `slides`, `render`, `preview`). The script finds `.venv` on every system, so you never need to activate it.
 
 ## Publishing
 

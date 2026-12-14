@@ -12,7 +12,7 @@ project:
     - booklets/_output/a5/*.pdf
     # Slides (Reveal.js). Built with slides/make_slides.py and `quarto render slides`.
     - slides/_output/**
-    # Animations (Manim). Built with animations/make.sh, see animations/README.md.
+    # Animations (Manim). Built with animations/make.py, see animations/README.md.
     - animations/*.mp4
     - animations/*.png
   render:
