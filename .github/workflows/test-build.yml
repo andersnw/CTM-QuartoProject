@@ -1,0 +1,47 @@
+name: Test the build on Windows, macOS and Linux
+
+# Builds the whole book with build.py on all three systems, so a change that only breaks
+# one of them is found before it is published. Nothing is deployed here: deploy.yml
+# publishes from Linux on every push to main.
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      # The same commands as in README.md.
+      - name: Make .venv and install the packages
+        run: python build.py setup
+
+      - name: Build booklets, slides and book
+        run: python build.py all
+
+      - name: Check that the output exists
+        shell: python
+        run: |
+          from pathlib import Path
+          expected = ["_site/index.html", "slides/_output/*.html",
+                      "booklets/_output/*.pdf", "booklets/_output/a5/*.pdf"]
+          missing = [p for p in expected if not list(Path().glob(p))]
+          assert not missing, f"Missing: {missing}"
