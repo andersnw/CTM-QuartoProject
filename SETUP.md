@@ -155,7 +155,7 @@ Show the plan to the user as a short outline, and adjust it until they are happy
 
 Ask which subsection to write first (usually 1.1.1). Read the relevant source material. Write it in full following `AGENTS.md`, with the example chapter's 1.1.1 as the template, and add its problems to the chapter's booklet (`booklets/<same file name>.qmd`).
 
-Then build and check it. The commands work in any terminal on Windows, macOS and Linux (bash is not needed):
+Then build and check it:
 
 ```bash
 python3 build.py setup      # on Windows: py build.py setup

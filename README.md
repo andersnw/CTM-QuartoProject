@@ -27,7 +27,7 @@ Follow it by hand, or open the project with an AI coding assistant (Claude Code,
 
 ## Build locally
 
-Install [Quarto](https://quarto.org/docs/get-started/) and [Python](https://www.python.org/downloads/) (3.12 or newer). The same commands work on Windows, macOS and Linux, in any terminal (PowerShell, Command Prompt, Terminal, VS Code). Bash is not needed, and `bash` on the code blocks only gives colours. On Windows write `py` or `python` instead of `python3`:
+Install [Quarto](https://quarto.org/docs/get-started/) and [Python](https://www.python.org/downloads/) (3.12 or newer). The same commands work on Windows, macOS and Linux (on Windows write `py` or `python` instead of `python3`):
 
 ```bash
 python3 build.py setup      # once: makes .venv and installs requirements.txt
